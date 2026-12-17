@@ -1,0 +1,4596 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Peduli Sesama - Info Bansos | Simulasi Program Bantuan Sosial 2026</title>
+  <meta name="description" content="Simulasi antarmuka pendaftaran Program Bantuan Sosial (Bansos) Gratis untuk tugas perkuliahan UAS Teknologi Multimedia. Seluruh input bersifat lokal dan tidak dikirim ke server." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231257E3' stroke-width='5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <style>
+    /* =====================================================================
+       CLEARDAY DESIGN TOKENS (DESIGN.md v1.0.1) — MOBILE-FIRST REFLOW
+       ===================================================================== */
+    :root {
+      /* Palette */
+      --primary: #1257E3;
+      --primary-hover: #0E46BD;
+      --primary-pressed: #0B3A9E;
+      --on-primary: #FFFFFF;
+
+      --surface: #FCFCFE;
+      --surface-card: #FFFFFF;
+      --surface-tray: #EEF2F8;
+      --tint: #DCEBFD;
+
+      --on-surface: #0B1220;
+      --on-surface-variant: #5A6475;
+
+      --sky-top: #1552C8;
+      --sky: #1B63D6;
+      --sky-low: #4A90EA;
+      --on-sky: #FFFFFF;
+      --on-sky-variant: #EDF4FF;
+      --sky-glass: rgba(11, 18, 32, 0.16);
+
+      --inverse-surface: #0B1220;
+      --inverse-surface-hover: #1B2740;
+      --inverse-on-surface: #FFFFFF;
+
+      --glass-rim: rgba(255, 255, 255, 0.28);
+      --halo: rgba(255, 255, 255, 0.36);
+      --scrim-sky: rgba(21, 82, 200, 0.72);
+      --scrim: rgba(11, 18, 32, 0.48);
+
+      --hairline: rgba(11, 18, 32, 0.08);
+      --hairline-strong: rgba(11, 18, 32, 0.16);
+      --hairline-on-sky: rgba(255, 255, 255, 0.32);
+
+      --outline: #7C8799;
+      --outline-on-sky: #FFFFFF;
+
+      --shadow: rgba(18, 52, 120, 0.14);
+      --shadow-header: rgba(18, 52, 120, 0.09);
+      --glass-edge: rgba(18, 52, 120, 0.10);
+      --header-glass: rgba(255, 255, 255, 0.76);
+      --nav-glass: rgba(255, 255, 255, 0.12);
+      --glow: rgba(18, 87, 227, 0.32);
+
+      --success: #176B39;
+      --success-container: #DFF5E4;
+      --error: #C5221F;
+      --error-container: #FDE7E5;
+      --error-on-dark: #FFE4E1;
+
+      /* Typography */
+      --font-display: "Figtree", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      /* Radii */
+      --r-xs: 6px;
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --r-xl: 28px;
+      --r-pill: 999px;
+
+      /* Spacing */
+      --s-1: 4px;
+      --s-2: 8px;
+      --s-3: 12px;
+      --s-4: 16px;
+      --s-5: 20px;
+      --s-6: 24px;
+      --s-8: 32px;
+      --s-12: 48px;
+      --s-16: 64px;
+      --s-20: 80px;
+      --s-24: 96px;
+
+      /* Layout, Safe Areas & Motion */
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --container: 1200px;
+      --header-h: 60px;
+      --sky-tail: 88px;
+      --input-pad-x: 14px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --t-fast: 160ms;
+      --t-med: 320ms;
+      --t-slow: 640ms;
+    }
+
+    @media (min-width: 420px) {
+      :root {
+        --header-h: 64px;
+        --input-pad-x: 16px;
+      }
+    }
+    @media (min-width: 768px) {
+      :root {
+        --header-h: 80px;
+        --sky-tail: 128px;
+      }
+    }
+    @media (min-width: 1024px) {
+      :root {
+        --sky-tail: 152px;
+      }
+    }
+
+    /* =====================================================================
+       RESET & BASE
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--on-surface);
+      background: var(--surface);
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--safe-top) + var(--header-h) + 16px);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: rgba(18, 87, 227, 0.12);
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    body.is-locked {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    p {
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+
+    img, svg, canvas {
+      max-width: 100%;
+    }
+
+    a, button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .on-sky :focus-visible,
+    .btn-primary-sky:focus-visible,
+    .btn-menu:focus-visible,
+    .site-header:not(.is-scrolled) :focus-visible {
+      outline: 2px solid var(--on-sky);
+      outline-offset: 2px;
+    }
+
+    section[id],
+    footer[id] {
+      scroll-margin-top: calc(var(--safe-top) + var(--header-h) + 16px);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      scroll-margin-top: calc(var(--safe-top) + var(--header-h) + 24px);
+      scroll-margin-bottom: calc(var(--safe-bottom) + 24px);
+    }
+
+    .tabular {
+      font-family: var(--font-body);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--container) + 32px);
+      margin-inline: auto;
+      padding-left: max(14px, var(--safe-left));
+      padding-right: max(14px, var(--safe-right));
+    }
+    @media (min-width: 380px) {
+      .container {
+        padding-left: max(18px, var(--safe-left));
+        padding-right: max(18px, var(--safe-right));
+      }
+    }
+    @media (min-width: 600px) {
+      .container {
+        max-width: calc(var(--container) + 48px);
+        padding-left: max(24px, var(--safe-left));
+        padding-right: max(24px, var(--safe-right));
+      }
+    }
+    @media (min-width: 768px) {
+      .container {
+        max-width: calc(var(--container) + 64px);
+        padding-left: max(32px, var(--safe-left));
+        padding-right: max(32px, var(--safe-right));
+      }
+    }
+    @media (min-width: 1280px) {
+      .container {
+        max-width: var(--container);
+        padding-inline: 0;
+      }
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: fixed;
+      top: max(12px, var(--safe-top));
+      left: max(12px, var(--safe-left));
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--r-pill);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 24px 48px -16px var(--shadow);
+      transform: translateY(-200%);
+      transition: transform var(--t-fast) var(--ease);
+    }
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       TYPOGRAPHY ROLES (MOBILE-FIRST FLUID SCALE)
+       ===================================================================== */
+    .t-display {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 2.8vw + 18px, 56px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    @media (min-width: 768px) {
+      .t-display {
+        line-height: 1.09;
+        letter-spacing: -0.035em;
+      }
+    }
+
+    .t-headline {
+      font-family: var(--font-display);
+      font-size: clamp(23px, 1.8vw + 17px, 40px);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--on-surface);
+    }
+    @media (min-width: 768px) {
+      .t-headline { line-height: 1.15; }
+    }
+
+    .t-title {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 0.5vw + 17.5px, 24px);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+
+    .t-title-sm {
+      font-family: var(--font-display);
+      font-size: clamp(17px, 0.28vw + 16.5px, 20px);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .t-body-lg {
+      font-family: var(--font-body);
+      font-size: clamp(15px, 0.32vw + 14px, 18px);
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: -0.005em;
+    }
+
+    .t-body {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+    @media (min-width: 768px) {
+      .t-body { font-size: 16px; }
+    }
+
+    .t-label {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .t-caption {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .hl-blue {
+      color: var(--primary);
+    }
+    @media (min-width: 600px) {
+      .hl-blue { white-space: nowrap; }
+    }
+
+    /* =====================================================================
+       BRAND RING MARK
+       ===================================================================== */
+    .brand-ring {
+      position: relative;
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: conic-gradient(from 0deg, var(--tint), var(--primary) 280deg, var(--tint));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+    }
+    @media (min-width: 420px) {
+      .brand-ring {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    .brand-ring--sky {
+      background: conic-gradient(from 0deg, rgba(255, 255, 255, 0.42), #FFFFFF 280deg, rgba(255, 255, 255, 0.42));
+    }
+
+    @keyframes ring-turn {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =====================================================================
+       BUTTONS & PILL LABELS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      max-width: 100%;
+      padding: 8px 20px;
+      border-radius: var(--r-pill);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.25;
+      text-align: center;
+      text-decoration: none;
+      white-space: normal;
+      transition: background-color var(--t-fast) var(--ease),
+                  color var(--t-fast) var(--ease),
+                  border-color var(--t-fast) var(--ease),
+                  box-shadow var(--t-fast) var(--ease),
+                  transform var(--t-fast) var(--ease);
+    }
+    @media (min-width: 420px) {
+      .btn {
+        padding: 8px 24px;
+        white-space: nowrap;
+      }
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      min-width: 120px;
+      padding: 6px 8px 6px 20px;
+      gap: 12px;
+      box-shadow: 0 12px 24px -6px var(--glow);
+    }
+    @media (min-width: 420px) {
+      .btn-primary {
+        padding: 6px 8px 6px 24px;
+        gap: 16px;
+      }
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-primary:active {
+      background: var(--primary-pressed);
+      transform: scale(0.985);
+    }
+    .btn-primary .btn-disc,
+    .btn-primary-sky .btn-disc {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .btn-primary .btn-disc {
+      background: var(--on-primary);
+      color: var(--primary);
+    }
+    .btn-primary .btn-disc svg,
+    .btn-primary-sky .btn-disc svg {
+      width: 16px;
+      height: 16px;
+      transition: transform var(--t-fast) var(--ease);
+    }
+    .btn-primary:hover .btn-disc svg,
+    .btn-primary-sky:hover .btn-disc svg {
+      transform: translateX(2px);
+    }
+
+    .btn-primary--compact {
+      min-height: 44px;
+      min-width: auto;
+      padding: 0 20px;
+      gap: 0;
+    }
+
+    .btn-primary-sky {
+      background: var(--inverse-surface);
+      color: var(--inverse-on-surface);
+      min-width: 120px;
+      padding: 6px 8px 6px 20px;
+      gap: 12px;
+    }
+    @media (min-width: 420px) {
+      .btn-primary-sky {
+        padding: 6px 8px 6px 24px;
+        gap: 16px;
+      }
+    }
+    .btn-primary-sky:hover {
+      background: var(--inverse-surface-hover);
+    }
+    .btn-primary-sky:active {
+      transform: scale(0.985);
+    }
+    .btn-primary-sky .btn-disc {
+      background: var(--surface-card);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border: 1px solid var(--hairline-strong);
+      min-height: 48px;
+      padding: 8px 22px;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-tray);
+    }
+    .btn-secondary:active {
+      border-color: var(--on-surface);
+      transform: scale(0.985);
+    }
+
+    .btn-secondary--sky {
+      border-color: transparent;
+    }
+
+    .btn-secondary--compact {
+      min-height: 44px;
+      padding: 0 20px;
+    }
+
+    .btn-menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 12px 0 7px;
+      border-radius: var(--r-pill);
+      background: var(--inverse-surface);
+      color: var(--inverse-on-surface);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+    }
+    @media (min-width: 420px) {
+      .btn-menu {
+        gap: 8px;
+        padding: 0 16px 0 8px;
+        font-size: 15px;
+      }
+    }
+    .btn-menu:hover {
+      background: var(--inverse-surface-hover);
+    }
+    .btn-menu:active {
+      transform: scale(0.97);
+    }
+    .btn-menu__disc {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-card);
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .btn-menu__disc svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Section pill label */
+    .label-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 28px;
+      padding: 4px 12px 4px 4px;
+      border-radius: var(--r-pill);
+      background: var(--surface-tray);
+      color: var(--on-surface);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.2;
+      max-width: 100%;
+    }
+    @media (min-width: 768px) {
+      .label-pill {
+        min-height: 32px;
+        padding: 5px 14px 5px 6px;
+        font-size: 14px;
+      }
+    }
+    .label-pill__disc {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--on-primary);
+      flex-shrink: 0;
+    }
+    .label-pill__disc svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Status / quiet tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 24px;
+      max-width: 100%;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface-tray);
+      color: var(--on-surface-variant);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: normal;
+      text-align: left;
+    }
+    .tag--white {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+    }
+    .tag--success {
+      background: var(--success-container);
+      color: var(--success);
+    }
+    .tag--info {
+      background: var(--tint);
+      color: var(--primary);
+    }
+
+    /* Text link */
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: var(--r-xs);
+      transition: color var(--t-fast) var(--ease);
+    }
+    .text-link:hover,
+    .text-link:active {
+      color: var(--primary-hover);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .text-link:active {
+      color: var(--primary-pressed);
+    }
+    .text-link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform var(--t-fast) var(--ease);
+    }
+    .text-link:hover svg {
+      transform: translateX(3px);
+    }
+    .text-link--up:hover svg {
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       HEADER & FLOATING GLASS PILL (SAFE-AREA AWARE)
+       ===================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+      pointer-events: none;
+      transition: padding var(--t-med) var(--ease);
+    }
+
+    .no-js .site-header {
+      position: absolute;
+    }
+
+    .site-header__bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      max-width: 100%;
+      height: var(--header-h);
+      margin-inline: auto;
+      padding: 0 12px;
+      border-radius: 0;
+      background: transparent;
+      border: 1px solid transparent;
+      box-shadow: none;
+      transition: width var(--t-med) var(--ease),
+                  max-width var(--t-med) var(--ease),
+                  height var(--t-med) var(--ease),
+                  padding var(--t-med) var(--ease),
+                  border-radius var(--t-med) var(--ease),
+                  background-color var(--t-med) var(--ease),
+                  border-color var(--t-med) var(--ease),
+                  box-shadow var(--t-med) var(--ease);
+    }
+
+    @media (min-width: 380px) {
+      .site-header__bar {
+        gap: 12px;
+        padding: 0 18px;
+      }
+    }
+    @media (min-width: 768px) {
+      .site-header__bar {
+        padding: 0 32px;
+      }
+    }
+    @media (min-width: 1200px) {
+      .site-header__bar {
+        padding: 0 48px;
+      }
+    }
+
+    .site-header.is-scrolled {
+      padding: max(8px, var(--safe-top)) max(8px, var(--safe-right)) 0 max(8px, var(--safe-left));
+    }
+    .site-header.is-scrolled .site-header__bar {
+      height: 56px;
+      padding: 0 6px 0 12px;
+      border-radius: var(--r-pill);
+      background: var(--header-glass);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      backdrop-filter: blur(20px) saturate(1.4);
+      border-color: rgba(11, 18, 32, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72),
+                  0 14px 36px -18px var(--shadow-header);
+    }
+
+    @media (min-width: 420px) {
+      .site-header.is-scrolled .site-header__bar {
+        height: 60px;
+        padding: 0 8px 0 16px;
+      }
+    }
+    @media (min-width: 768px) {
+      .site-header.is-scrolled {
+        padding: max(14px, var(--safe-top)) max(24px, var(--safe-right)) 0 max(24px, var(--safe-left));
+      }
+      .site-header.is-scrolled .site-header__bar {
+        max-width: 1120px;
+        height: 64px;
+        padding: 0 8px 0 24px;
+      }
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 0;
+      flex-shrink: 1;
+      padding-right: 4px;
+      border-radius: var(--r-pill);
+      text-decoration: none;
+    }
+    @media (min-width: 420px) {
+      .brand-link {
+        gap: 10px;
+      }
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 4.8vw, 20px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--on-sky);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color var(--t-med) var(--ease);
+    }
+    @media (min-width: 768px) {
+      .brand-name { font-size: 23px; }
+    }
+    .site-header.is-scrolled .brand-name {
+      color: var(--on-surface);
+    }
+    .site-header.is-scrolled .brand-ring--sky {
+      background: conic-gradient(from 0deg, var(--tint), var(--primary) 280deg, var(--tint));
+    }
+
+    /* Desktop navigation group */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 2px;
+      height: 52px;
+      padding: 4px;
+      border-radius: var(--r-pill);
+      background: var(--nav-glass);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      transition: background-color var(--t-med) var(--ease),
+                  border-color var(--t-med) var(--ease),
+                  box-shadow var(--t-med) var(--ease);
+    }
+    .site-header.is-scrolled .desktop-nav {
+      background: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .desktop-nav a {
+      display: inline-flex;
+      align-items: center;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: var(--r-pill);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--on-sky);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color var(--t-fast) var(--ease),
+                  color var(--t-fast) var(--ease);
+    }
+    .desktop-nav a:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .desktop-nav a:active {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .site-header.is-scrolled .desktop-nav a {
+      color: var(--on-surface);
+    }
+    .site-header.is-scrolled .desktop-nav a:hover,
+    .site-header.is-scrolled .desktop-nav a.is-active {
+      background: var(--surface-tray);
+      color: var(--on-surface);
+    }
+
+    .desktop-cta {
+      display: none;
+      flex-shrink: 0;
+    }
+    .desktop-cta .btn-primary {
+      display: none;
+    }
+    .site-header.is-scrolled .desktop-cta .btn-secondary {
+      display: none;
+    }
+    .site-header.is-scrolled .desktop-cta .btn-primary {
+      display: inline-flex;
+    }
+
+    .mobile-menu-trigger {
+      display: inline-flex;
+    }
+    .no-js .mobile-menu-trigger {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav,
+      .desktop-cta {
+        display: inline-flex;
+        align-items: center;
+      }
+      .mobile-menu-trigger {
+        display: none;
+      }
+    }
+
+    /* =====================================================================
+       MOBILE MENU SHEET
+       ===================================================================== */
+    .menu-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: var(--scrim);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--t-med) var(--ease);
+    }
+    .menu-scrim.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 71;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      padding: max(8px, var(--safe-top)) max(16px, var(--safe-right)) max(20px, var(--safe-bottom)) max(16px, var(--safe-left));
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    @media (min-width: 768px) {
+      .menu-sheet {
+        padding: max(16px, var(--safe-top)) max(48px, var(--safe-right)) max(32px, var(--safe-bottom)) max(48px, var(--safe-left));
+      }
+    }
+    .menu-sheet.is-open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .menu-sheet__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .menu-sheet__links {
+      display: flex;
+      flex-direction: column;
+      margin-top: 8px;
+    }
+    .menu-sheet__links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--font-display);
+      font-size: clamp(19px, 0.5vw + 17.5px, 24px);
+      font-weight: 500;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: 8px 8px;
+      border-radius: var(--r-sm);
+      transition: background-color var(--t-fast) var(--ease);
+    }
+    .menu-sheet__links a:hover,
+    .menu-sheet__links a:active {
+      background: var(--surface-tray);
+    }
+    .menu-sheet__links a svg {
+      width: 18px;
+      height: 18px;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .menu-sheet__foot {
+      margin-top: auto;
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       SIGNATURE 1: SKY PANEL (HERO) — SEPARATED BACKDROP PREVENTS CLIPPING
+       ===================================================================== */
+    .sky-section {
+      position: relative;
+      overflow-x: hidden;
+      overflow-x: clip;
+      background: var(--surface);
+    }
+
+    .sky-panel {
+      position: relative;
+      width: 100%;
+      padding-top: calc(var(--safe-top) + var(--header-h) + 24px);
+      padding-bottom: 24px;
+      background: transparent;
+    }
+    @media (min-width: 768px) {
+      .sky-panel {
+        padding-top: calc(var(--safe-top) + var(--header-h) + 36px);
+        padding-bottom: 32px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .sky-panel {
+        padding-top: calc(var(--safe-top) + var(--header-h) + 44px);
+        min-height: clamp(720px, 90vh, 920px);
+        min-height: clamp(720px, 90dvh, 920px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    }
+
+    /* Curved sky backdrop sits BEHIND showpiece cards so card bottoms never clip */
+    .sky-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: var(--sky-tail);
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(110% 42% at 50% 94%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 42%, transparent 72%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky) 60%, var(--sky-low) 100%);
+      -webkit-mask-image: radial-gradient(ellipse 172% 100% at 50% 0%, #000 99.6%, transparent 100%);
+      mask-image: radial-gradient(ellipse 172% 100% at 50% 0%, #000 99.6%, transparent 100%);
+    }
+    @media (min-width: 768px) {
+      .sky-backdrop {
+        -webkit-mask-image: radial-gradient(ellipse 136% 100% at 50% 0%, #000 99.6%, transparent 100%);
+        mask-image: radial-gradient(ellipse 136% 100% at 50% 0%, #000 99.6%, transparent 100%);
+      }
+    }
+    @media (min-width: 1024px) {
+      .sky-backdrop {
+        -webkit-mask-image: radial-gradient(ellipse 118% 100% at 50% 0%, #000 99.6%, transparent 100%);
+        mask-image: radial-gradient(ellipse 118% 100% at 50% 0%, #000 99.6%, transparent 100%);
+      }
+    }
+
+    .sky-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg,
+        rgba(21, 82, 200, 0.72) 0%,
+        rgba(21, 82, 200, 0.52) 46%,
+        rgba(21, 82, 200, 0) 76%);
+      z-index: 1;
+    }
+
+    .sky-grid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 1.2s ease-out;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 38%, transparent 72%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 38%, transparent 72%);
+    }
+    .sky-grid.is-ready,
+    .no-js .sky-grid {
+      opacity: 1;
+    }
+
+    .sky-rays {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .sky-rays { display: block; }
+    }
+    .sky-ray {
+      position: absolute;
+      top: -12%;
+      height: 82%;
+      filter: blur(10px);
+      transform-origin: top center;
+      opacity: 0.9;
+    }
+    .sky-ray--l1 {
+      left: 6%;
+      width: 220px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.11) 30%, transparent 92%);
+      transform: rotate(24deg);
+      animation: ray-breathe 8.2s ease-in-out infinite;
+    }
+    .sky-ray--l2 {
+      left: 14%;
+      width: 110px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 30%, transparent 92%);
+      transform: rotate(32deg);
+      animation: ray-breathe 9.2s ease-in-out -3s infinite;
+    }
+    .sky-ray--r1 {
+      right: 6%;
+      width: 220px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.11) 30%, transparent 92%);
+      transform: rotate(-24deg);
+      animation: ray-breathe 8.2s ease-in-out -4s infinite;
+    }
+    .sky-ray--r2 {
+      right: 14%;
+      width: 110px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 30%, transparent 92%);
+      transform: rotate(-32deg);
+      animation: ray-breathe 9.2s ease-in-out -1.5s infinite;
+    }
+    @keyframes ray-breathe {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    /* Hero centered text block */
+    .hero-copy {
+      position: relative;
+      z-index: 5;
+      max-width: 920px;
+      margin-inline: auto;
+      padding-left: max(14px, var(--safe-left));
+      padding-right: max(14px, var(--safe-right));
+      text-align: center;
+      color: var(--on-sky);
+    }
+    @media (min-width: 380px) {
+      .hero-copy {
+        padding-left: max(20px, var(--safe-left));
+        padding-right: max(20px, var(--safe-right));
+      }
+    }
+    @media (min-width: 768px) {
+      .hero-copy {
+        padding-left: max(32px, var(--safe-left));
+        padding-right: max(32px, var(--safe-right));
+      }
+    }
+
+    .hero-title {
+      margin-top: 0;
+      color: var(--on-sky);
+    }
+    .hero-title br {
+      display: none;
+    }
+    @media (min-width: 680px) {
+      .hero-title br {
+        display: inline;
+      }
+    }
+
+    .hero-intro {
+      max-width: 580px;
+      margin: 14px auto 0;
+      color: var(--on-sky-variant);
+    }
+    @media (min-width: 768px) {
+      .hero-intro { margin-top: 20px; }
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 10px;
+      max-width: 340px;
+      margin-inline: auto;
+    }
+    @media (min-width: 560px) {
+      .hero-actions {
+        margin-top: 28px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        max-width: none;
+      }
+    }
+
+    /* Entrance reveal for hero text */
+    .hero-reveal {
+      animation: hero-text-in 600ms var(--ease) both;
+    }
+    .hero-reveal--2 { animation-delay: 80ms; }
+    .hero-reveal--3 { animation-delay: 160ms; }
+    .hero-reveal--4 { animation-delay: 240ms; }
+    @keyframes hero-text-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Showpiece 3-Stack Cards rising cleanly across the sky curve (NEVER clipped) */
+    .showpiece {
+      position: relative;
+      z-index: 4;
+      margin-top: 28px;
+      padding-left: max(14px, var(--safe-left));
+      padding-right: max(14px, var(--safe-right));
+    }
+    @media (min-width: 420px) {
+      .showpiece {
+        margin-top: 32px;
+        padding-left: max(20px, var(--safe-left));
+        padding-right: max(20px, var(--safe-right));
+      }
+    }
+    @media (min-width: 768px) {
+      .showpiece {
+        margin-top: 36px;
+        padding-left: max(32px, var(--safe-left));
+        padding-right: max(32px, var(--safe-right));
+      }
+    }
+    @media (min-width: 1024px) {
+      .showpiece {
+        margin-top: 44px;
+        padding-left: max(40px, var(--safe-left));
+        padding-right: max(40px, var(--safe-right));
+      }
+    }
+
+    .showpiece__halo {
+      position: absolute;
+      left: 50%;
+      top: 90px;
+      width: min(520px, 100%);
+      height: 260px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--halo) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    @media (min-width: 1024px) {
+      .showpiece__halo {
+        width: min(1100px, 100%);
+        height: 400px;
+        top: 120px;
+      }
+    }
+
+    /* Mobile: focused single card with optional subtle peek >= 380px */
+    .showpiece__row {
+      position: relative;
+      z-index: 1;
+      max-width: 420px;
+      margin-inline: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    /* Tablet intermediate state (680px - 1023px): center card on top, 2 side cards below */
+    @media (min-width: 680px) and (max-width: 1023px) {
+      .showpiece__row {
+        max-width: 720px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        align-items: stretch;
+      }
+      .show-stack--center {
+        grid-column: 1 / -1;
+        order: 1;
+      }
+      .show-stack--left {
+        order: 2;
+      }
+      .show-stack--right {
+        order: 3;
+      }
+    }
+    /* Desktop: full 3-column staggered showpiece */
+    @media (min-width: 1024px) {
+      .showpiece__row {
+        max-width: min(1264px, 100%);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+      }
+    }
+    @media (min-width: 1280px) {
+      .showpiece__row {
+        gap: 32px;
+      }
+    }
+
+    .show-stack {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      transition: transform 240ms var(--ease);
+    }
+
+    /* On phones < 380px: hide peeking shells so centre card gets maximum width */
+    .show-stack--side {
+      display: none;
+    }
+    @media (min-width: 380px) and (max-width: 679px) {
+      .showpiece__row {
+        max-width: min(400px, calc(100% - 28px));
+      }
+      .show-stack--side {
+        display: flex;
+        position: absolute;
+        top: 16px;
+        bottom: 16px;
+        width: 100%;
+        z-index: 0;
+      }
+      .show-stack--left {
+        transform: translateX(-14px);
+      }
+      .show-stack--right {
+        transform: translateX(14px);
+      }
+      .show-stack--side .show-content {
+        display: none;
+      }
+      .show-stack--side .show-rim {
+        height: 100%;
+      }
+    }
+    @media (min-width: 680px) and (max-width: 1023px) {
+      .show-stack--side {
+        display: flex;
+        position: relative;
+        top: auto;
+        bottom: auto;
+        transform: none;
+      }
+      .show-stack--side .show-content {
+        display: block;
+      }
+      .show-stack--side .show-rim:last-child {
+        flex: 1;
+        display: flex;
+      }
+      .show-stack--side .show-face--side {
+        flex: 1;
+        min-height: 0;
+        padding-bottom: 20px;
+      }
+    }
+
+    .show-stack--center {
+      position: relative;
+      z-index: 2;
+      animation: card-rise 640ms var(--ease) both;
+    }
+    @keyframes card-rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 1024px) {
+      .show-stack--side {
+        display: flex;
+        position: relative;
+        top: 0;
+        bottom: auto;
+        transform: none;
+        margin-top: 56px;
+        z-index: 1;
+        animation: card-rise 640ms var(--ease) 80ms both;
+      }
+      .show-stack--right {
+        animation-delay: 160ms;
+      }
+      .show-stack--side .show-content {
+        display: block;
+      }
+      .show-stack--side .show-rim {
+        height: auto;
+      }
+      .show-stack--center {
+        animation-delay: 0ms;
+      }
+    }
+
+    .show-rim {
+      padding: 6px;
+      border-radius: calc(var(--r-lg) + 6px);
+      background: var(--glass-rim);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline-on-sky);
+      box-shadow: 0 0 0 1px var(--glass-edge),
+                  0 20px 44px -16px var(--shadow);
+    }
+    @media (min-width: 480px) {
+      .show-rim {
+        padding: 8px;
+        border-radius: var(--r-xl);
+      }
+    }
+
+    .show-face {
+      container-type: inline-size;
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(18, 52, 120, 0.08);
+      padding: 18px 16px;
+      text-align: left;
+      width: 100%;
+      min-width: 0;
+    }
+    .show-face--chip {
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .show-face--side {
+      padding: 16px 16px 24px;
+    }
+    @media (min-width: 1024px) {
+      .show-face--side {
+        min-height: 290px;
+        padding: 16px 16px 72px;
+      }
+    }
+    .show-face--center {
+      padding: 18px 16px 20px;
+    }
+    @media (min-width: 480px) {
+      .show-face--center {
+        padding: 20px 20px 28px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .show-face--center {
+        min-height: 360px;
+        padding: 20px 20px 36px;
+      }
+    }
+
+    .show-face__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .show-face__brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 180px;
+    }
+    .show-face__brand > div {
+      min-width: 0;
+    }
+    .show-icon-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      flex-shrink: 0;
+    }
+    .show-icon-tile svg {
+      width: 18px;
+      height: 18px;
+    }
+    .show-ui-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.005em;
+      color: var(--on-surface);
+    }
+    .show-ui-sub {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    @container (max-width: 330px) {
+      .hide-narrow-card {
+        display: none;
+      }
+    }
+
+    .source-discs {
+      display: inline-flex;
+      align-items: center;
+    }
+    .source-disc {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tint);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 600;
+      border: 2px solid var(--surface-card);
+      margin-left: -8px;
+    }
+    .source-disc:first-child { margin-left: 0; }
+
+    .show-steps {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .show-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .show-step > div {
+      min-width: 0;
+    }
+    .show-step__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--tint);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums lining-nums;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .show-step__title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .show-step__desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .show-well {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: var(--r-md);
+      background: var(--surface-tray);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .show-well > div { min-width: 0; flex: 1 1 150px; }
+    .show-well__text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .show-well__sub {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .show-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .show-list-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      background: var(--surface-tray);
+      font-size: 13px;
+    }
+    .show-list-row strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .show-list-row span {
+      color: var(--on-surface-variant);
+      font-size: 12px;
+    }
+
+    .show-reply-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--r-md);
+      background: var(--surface-tray);
+    }
+    .show-reply-box p {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--on-surface);
+    }
+    .show-reply-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    /* =====================================================================
+       SECTION SHELLS & HEADING BLOCKS (MOBILE REGISTER)
+       ===================================================================== */
+    .page-section {
+      position: relative;
+      padding-block: 44px;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+    @media (min-width: 600px) {
+      .page-section { padding-block: 64px; }
+    }
+    @media (min-width: 768px) {
+      .page-section { padding-block: 80px; }
+    }
+    @media (min-width: 1024px) {
+      .page-section { padding-block: 96px; }
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .section-head { margin-bottom: 48px; }
+    }
+    .section-head h2 {
+      margin-top: 12px;
+    }
+    .section-head p {
+      max-width: 560px;
+      margin: 12px auto 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* =====================================================================
+       SIGNATURE 2: FLOW DIAGRAM SECTION (#alur)
+       ===================================================================== */
+    .flow-section {
+      background-color: var(--surface);
+      background-image:
+        linear-gradient(to right, var(--hairline) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+      background-size: 120px 120px;
+      background-position: center top;
+    }
+    @media (min-width: 768px) {
+      .flow-section {
+        background-size: 160px 160px;
+      }
+    }
+    .flow-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 32%, var(--surface) 92%);
+      z-index: 0;
+    }
+    .flow-section .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .flow-diagram {
+      position: relative;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    @media (min-width: 1024px) {
+      .flow-diagram {
+        max-width: 1080px;
+      }
+    }
+
+    .flow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .flow-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    @media (min-width: 520px) {
+      .flow-layout {
+        gap: 14px;
+        align-items: center;
+      }
+    }
+    @media (min-width: 1024px) {
+      .flow-layout {
+        grid-template-columns: 248px minmax(220px, 1fr) 248px;
+        gap: 0;
+        align-items: center;
+      }
+    }
+
+    .flow-col {
+      display: contents;
+    }
+    @media (min-width: 1024px) {
+      .flow-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+
+    /* Mobile (< 520px): vertical icon-top rounded cards so text NEVER squeezes into 76px! */
+    .flow-pill {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      min-height: 92px;
+      padding: 14px 10px;
+      border-radius: var(--r-lg);
+      background: linear-gradient(180deg, var(--surface-card) 0%, #F7F9FD 100%);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      text-align: center;
+      transition: border-color var(--t-fast) var(--ease),
+                  background-color var(--t-fast) var(--ease),
+                  transform var(--t-fast) var(--ease);
+    }
+    .flow-pill:active {
+      transform: scale(0.98);
+      background: var(--surface-tray);
+    }
+
+    /* Tablet (520px - 1023px) & Desktop (>= 1024px): horizontal pill layout */
+    @media (min-width: 520px) {
+      .flow-pill {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 10px;
+        min-height: 60px;
+        padding: 7px 14px 7px 8px;
+        border-radius: var(--r-pill);
+        text-align: left;
+      }
+    }
+    @media (min-width: 768px) {
+      .flow-pill {
+        padding: 7px 16px 7px 8px;
+        gap: 12px;
+      }
+    }
+    .flow-pill:hover,
+    .flow-pill.is-hot,
+    .flow-pill:focus-visible {
+      border-color: var(--primary);
+    }
+
+    .flow-pill__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--tint) 100%);
+      border: 1px solid rgba(18, 87, 227, 0.12);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    @media (min-width: 768px) {
+      .flow-pill__icon {
+        width: 44px;
+        height: 44px;
+      }
+    }
+    .flow-pill__icon svg {
+      width: 18px;
+      height: 18px;
+    }
+    @media (min-width: 768px) {
+      .flow-pill__icon svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    .flow-pill__text {
+      min-width: 0;
+      width: 100%;
+    }
+    .flow-pill__name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+      overflow-wrap: break-word;
+    }
+    @media (min-width: 520px) {
+      .flow-pill__name {
+        font-size: 14px;
+      }
+    }
+    @media (min-width: 768px) {
+      .flow-pill__name {
+        font-size: 15px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+    .flow-pill__cap {
+      display: none;
+      font-size: 12.5px;
+      line-height: 1.3;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 600px) {
+      .flow-pill__cap {
+        display: block;
+      }
+    }
+    @media (min-width: 768px) {
+      .flow-pill__cap {
+        font-size: 13px;
+      }
+    }
+
+    /* Port dot where Bézier connects */
+    .flow-port {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--surface-card);
+      border: 1.5px solid var(--primary);
+      transition: background-color 220ms ease-out, transform 220ms ease-out;
+      pointer-events: none;
+    }
+    .flow-port.is-flash {
+      background: var(--primary);
+      transform: scale(1.25);
+    }
+    .flow-pill[data-side="top"] .flow-port {
+      bottom: -4px;
+      left: 50%;
+      margin-left: -4px;
+    }
+    .flow-pill[data-side="bottom"] .flow-port {
+      top: -4px;
+      left: 50%;
+      margin-left: -4px;
+    }
+    @media (min-width: 1024px) {
+      .flow-col--left .flow-pill .flow-port {
+        top: 50%;
+        bottom: auto;
+        left: auto;
+        right: -4px;
+        margin-left: 0;
+        margin-top: -4px;
+      }
+      .flow-col--right .flow-pill .flow-port {
+        top: 50%;
+        bottom: auto;
+        right: auto;
+        left: -4px;
+        margin-left: 0;
+        margin-top: -4px;
+      }
+    }
+
+    /* Reordering for mobile/tablet: 4 pills above node, 2 below */
+    .flow-pill[data-idx="0"] { order: 1; }
+    .flow-pill[data-idx="1"] { order: 2; }
+    .flow-pill[data-idx="2"] { order: 3; }
+    .flow-pill[data-idx="3"] { order: 4; }
+    .flow-node-wrap {
+      order: 5;
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      padding-block: 32px;
+      position: relative;
+    }
+    .flow-pill[data-idx="4"] { order: 6; }
+    .flow-pill[data-idx="5"] { order: 7; }
+
+    @media (min-width: 1024px) {
+      .flow-node-wrap {
+        order: initial;
+        grid-column: auto;
+        padding-block: 0;
+      }
+      .flow-pill[data-idx] { order: initial; }
+    }
+
+    .flow-node-glow {
+      position: absolute;
+      width: min(260px, 85vw);
+      height: min(260px, 85vw);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--tint) 0%, rgba(220, 235, 253, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    @media (min-width: 1024px) {
+      .flow-node-glow {
+        width: 340px;
+        height: 340px;
+      }
+    }
+
+    .ring-node {
+      position: relative;
+      z-index: 1;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: var(--surface-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      box-shadow: 0 12px 28px -6px var(--glow);
+      transition: transform 360ms var(--ease);
+    }
+    @media (min-width: 1024px) {
+      .ring-node {
+        width: 128px;
+        height: 128px;
+      }
+    }
+    .ring-node.is-pulse {
+      transform: scale(1.05);
+    }
+    .ring-node__sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--tint), var(--primary) 260deg, var(--tint));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+      animation: ring-turn 10s linear infinite;
+      pointer-events: none;
+    }
+    .ring-node__label {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+    }
+    @media (min-width: 1024px) {
+      .ring-node__label { font-size: 16px; }
+    }
+
+    /* 3-Step Rail — 3 states: 1-col phone, 2+1 tablet, 3-col desktop */
+    .steps-rail-wrap {
+      position: relative;
+      margin-top: 44px;
+    }
+    @media (min-width: 768px) {
+      .steps-rail-wrap { margin-top: 56px; }
+    }
+    @media (min-width: 1024px) {
+      .steps-rail-wrap { margin-top: 72px; }
+    }
+
+    .steps-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      max-width: 380px;
+      margin-inline: auto;
+    }
+    @media (min-width: 680px) and (max-width: 1023px) {
+      .steps-grid {
+        max-width: 720px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 32px;
+      }
+      .steps-grid .step-item:last-child {
+        grid-column: 1 / -1;
+        max-width: 360px;
+        margin-inline: auto;
+      }
+    }
+    @media (min-width: 1024px) {
+      .steps-grid {
+        max-width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+      }
+      .steps-grid::before {
+        content: "";
+        position: absolute;
+        top: 18px;
+        left: calc(16.666% + 18px);
+        right: calc(16.666% + 18px);
+        height: 1px;
+        background: var(--hairline-strong);
+        z-index: 0;
+      }
+    }
+
+    .step-item {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .step-item__num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--tint);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums lining-nums;
+      margin-bottom: 12px;
+      box-shadow: 0 0 0 6px var(--surface);
+    }
+    .step-item h3 {
+      color: var(--on-surface);
+    }
+    .step-item p {
+      margin-top: 6px;
+      color: var(--on-surface-variant);
+      max-width: 320px;
+    }
+    .step-item .tag {
+      margin-top: 10px;
+    }
+
+    /* =====================================================================
+       FORM SECTION (#daftar) — TRAY CARD
+       ===================================================================== */
+    .form-section {
+      background: var(--surface);
+    }
+
+    .tray-card {
+      background: var(--surface-tray);
+      border: 1px solid var(--hairline);
+      border-radius: calc(var(--r-lg) + 6px);
+      padding: 6px;
+    }
+    @media (min-width: 480px) {
+      .tray-card {
+        border-radius: var(--r-xl);
+        padding: 8px;
+      }
+    }
+    .tray-card__face {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 20px 16px;
+    }
+    @media (min-width: 420px) {
+      .tray-card__face {
+        padding: 24px 20px;
+      }
+    }
+    @media (min-width: 600px) {
+      .tray-card__face {
+        padding: 32px;
+      }
+    }
+
+    .form-tray-wrap {
+      max-width: 580px;
+      margin-inline: auto;
+    }
+
+    .form-header {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 20px;
+    }
+    .form-header h3 {
+      color: var(--on-surface);
+    }
+    .form-header p {
+      margin-top: 6px;
+      color: var(--on-surface-variant);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .form-group-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .form-divider {
+      height: 1px;
+      background: var(--hairline);
+      margin: 22px 0 18px;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .field__label {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .field__req {
+      color: var(--error);
+      margin-left: 2px;
+    }
+
+    .field__control-wrap {
+      position: relative;
+      min-width: 0;
+    }
+
+    .field__input,
+    .field__select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 var(--input-pad-x);
+      border-radius: var(--r-md);
+      border: 1px solid var(--outline);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+    }
+    .field__input::placeholder {
+      color: var(--on-surface-variant);
+      opacity: 0.85;
+    }
+    .field__input:hover,
+    .field__select:hover {
+      border-color: var(--on-surface);
+    }
+    .field__input:focus-visible,
+    .field__select:focus-visible {
+      border-color: var(--primary);
+      border-width: 2px;
+      padding-inline: calc(var(--input-pad-x) - 1px);
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .field__input--has-icon {
+      padding-right: 40px;
+    }
+    .field__input--has-icon:focus-visible {
+      padding-right: 39px;
+    }
+
+    .field__select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+    .field__select:focus-visible {
+      padding-right: 35px;
+    }
+    .field__chevron {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .field__ok-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--success);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--t-fast) var(--ease);
+    }
+
+    .field.is-valid .field__input,
+    .field.is-valid .field__select {
+      border-color: var(--success);
+      border-width: 2px;
+      padding-inline: calc(var(--input-pad-x) - 1px);
+    }
+    .field.is-valid .field__input--has-icon {
+      padding-right: 39px;
+    }
+    .field.is-valid .field__select {
+      padding-right: 35px;
+    }
+    .field.is-valid .field__ok-icon {
+      opacity: 1;
+    }
+
+    .field.is-error .field__input,
+    .field.is-error .field__select,
+    .field__select.is-error {
+      border-color: var(--error);
+      border-width: 2px;
+      padding-inline: calc(var(--input-pad-x) - 1px);
+    }
+    .field.is-error .field__input--has-icon {
+      padding-right: 39px;
+    }
+    .field.is-error .field__select,
+    .field__select.is-error {
+      padding-right: 35px;
+    }
+    .field.is-error .field__ok-icon {
+      opacity: 0;
+    }
+    .field.is-error .field__input:focus-visible,
+    .field.is-error .field__select:focus-visible,
+    .field__select.is-error:focus-visible {
+      border-color: var(--error);
+      outline: 2px solid var(--error);
+      outline-offset: 2px;
+    }
+
+    .field__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4px 12px;
+      min-height: 18px;
+    }
+    .field__error {
+      display: none;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--error);
+      flex: 1 1 180px;
+    }
+    .field__error svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .field.is-error .field__error {
+      display: inline-flex;
+    }
+    .field__count {
+      margin-left: auto;
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+
+    /* Stack DOB below 560px so "Tanggal", "September", "Tahun" NEVER truncate */
+    .dob-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .dob-grid {
+        grid-template-columns: minmax(112px, 0.95fr) minmax(144px, 1.45fr) minmax(108px, 1fr);
+      }
+    }
+
+    .form-notice {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: var(--r-md);
+      background: var(--surface-tray);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+    .form-notice strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .form-notice svg {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .form-submit {
+      margin-top: 20px;
+    }
+
+    /* =====================================================================
+       DISCLAIMER SECTION (#disclaimer)
+       ===================================================================== */
+    .disclaimer-section {
+      padding-top: 0;
+      padding-bottom: 44px;
+    }
+    @media (min-width: 600px) {
+      .disclaimer-section { padding-bottom: 64px; }
+    }
+    @media (min-width: 768px) {
+      .disclaimer-section { padding-bottom: 80px; }
+    }
+    @media (min-width: 1024px) {
+      .disclaimer-section { padding-bottom: 96px; }
+    }
+
+    .disclaimer-tray {
+      max-width: 1040px;
+      margin-inline: auto;
+    }
+
+    .disclaimer-face {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 768px) {
+      .disclaimer-face {
+        grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+        gap: 32px;
+      }
+    }
+    .disclaimer-lead {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+    .disclaimer-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-sm);
+      background: var(--error-container);
+      color: var(--error);
+      flex-shrink: 0;
+    }
+    .disclaimer-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+    .disclaimer-lead p {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      margin-top: 4px;
+    }
+    .disclaimer-body {
+      min-width: 0;
+    }
+    .disclaimer-body p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    @media (min-width: 768px) {
+      .disclaimer-body p { font-size: 15px; }
+    }
+    .disclaimer-tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       FOOTER & MONUMENTAL SKY WORDMARK
+       ===================================================================== */
+    .site-footer {
+      background: var(--surface);
+      color: var(--on-surface-variant);
+      padding-top: 32px;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+    @media (min-width: 768px) {
+      .site-footer { padding-top: 56px; }
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (min-width: 680px) {
+      .footer-top {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .footer-brand { grid-column: 1 / 6; }
+      .footer-cols { grid-column: 7 / 13; }
+    }
+
+    .footer-brand__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+    .footer-brand__name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+    .footer-tagline {
+      margin-top: 6px;
+      max-width: 340px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (min-width: 480px) {
+      .footer-cols { gap: 24px; }
+    }
+    .footer-col h3 {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin-bottom: 6px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .footer-col a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 0;
+      font-size: 15px;
+      line-height: 1.3;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      position: relative;
+      transition: color var(--t-fast) var(--ease);
+    }
+    .footer-col a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform var(--t-fast) var(--ease);
+    }
+    .footer-col a:hover,
+    .footer-col a:active {
+      color: var(--on-surface);
+    }
+    .footer-col a:hover::after {
+      transform: scaleX(1);
+    }
+    .footer-col a:active {
+      color: var(--primary-pressed);
+    }
+
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--on-surface-variant);
+    }
+    @media (min-width: 768px) {
+      .footer-bottom {
+        margin-top: 48px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    /* Footer Sky Wordmark — bottom ~15% clipped like a horizon */
+    .footer-word-wrap {
+      margin-top: 24px;
+      padding-bottom: var(--safe-bottom);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      max-width: 100%;
+      line-height: 0.78;
+      user-select: none;
+      pointer-events: none;
+    }
+    @media (min-width: 768px) {
+      .footer-word-wrap { margin-top: 48px; }
+    }
+    .footer-word {
+      font-family: var(--font-display);
+      font-size: clamp(64px, 24vw, 310px);
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      line-height: 0.85;
+      padding-inline: 0.04em;
+      color: var(--sky);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky) 56%, var(--sky-low) 88%, #9EC4F6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transform: translateY(15%);
+    }
+
+    /* =====================================================================
+       CONFIRMATION MODAL (SCROLLABLE ON SHORT / LANDSCAPE PHONES)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: max(16px, var(--safe-top)) max(16px, var(--safe-right)) max(16px, var(--safe-bottom)) max(16px, var(--safe-left));
+      background: var(--scrim);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--t-med) var(--ease);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-tray {
+      width: 100%;
+      max-width: 460px;
+      margin: auto;
+      padding: 6px;
+      border-radius: calc(var(--r-lg) + 6px);
+      background: rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 24px 48px -16px var(--shadow);
+      transform: translateY(12px) scale(0.98);
+      transition: transform var(--t-med) var(--ease);
+    }
+    @media (min-width: 480px) {
+      .modal-tray {
+        padding: 8px;
+        border-radius: var(--r-xl);
+      }
+    }
+    .modal-backdrop.is-open .modal-tray {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-card {
+      background: var(--surface-card);
+      border-radius: var(--r-lg);
+      padding: 24px 20px;
+      text-align: center;
+      max-height: calc(100vh - 48px);
+      max-height: calc(100dvh - 48px);
+      overflow-y: auto;
+    }
+    @media (min-width: 600px) {
+      .modal-card { padding: 32px; }
+    }
+
+    .modal-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: var(--success-container);
+      color: var(--success);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .modal-card h3 {
+      color: var(--on-surface);
+    }
+    .modal-card__msg {
+      margin-top: 10px;
+      color: var(--on-surface);
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+    .modal-card__sim {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      background: var(--surface-tray);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+    .modal-card__actions {
+      margin-top: 20px;
+    }
+
+    /* =====================================================================
+       REDUCED MOTION
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .sky-grid { opacity: 1; }
+      .hero-reveal, .show-stack--center, .show-stack--side {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#konten-utama" class="skip-link">Lewati ke Konten</a>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__bar">
+      <a href="#beranda" class="brand-link" aria-label="Peduli Sesama — Kembali ke Beranda">
+        <span class="brand-ring brand-ring--sky" aria-hidden="true"></span>
+        <span class="brand-name">Peduli Sesama</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#alur">Alur</a>
+        <a href="#daftar">Daftar</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </nav>
+
+      <div class="desktop-cta">
+        <a href="#daftar" class="btn btn-secondary btn-secondary--sky btn-secondary--compact">Daftar Sekarang</a>
+        <a href="#daftar" class="btn btn-primary btn-primary--compact">Daftar Sekarang</a>
+      </div>
+
+      <button
+        type="button"
+        class="btn-menu mobile-menu-trigger"
+        id="menuOpenBtn"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="btn-menu__disc" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="4" y1="16" x2="20" y2="16" />
+          </svg>
+        </span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU SHEET -->
+  <div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
+  <div
+    class="menu-sheet"
+    id="mobileMenu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu navigasi"
+    hidden
+  >
+    <div class="menu-sheet__head">
+      <a href="#beranda" class="brand-link" id="mobileMenuBrand">
+        <span class="brand-ring" aria-hidden="true"></span>
+        <span class="brand-name" style="color: var(--on-surface);">Peduli Sesama</span>
+      </a>
+      <button type="button" class="btn-menu" id="menuCloseBtn">
+        <span class="btn-menu__disc" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </span>
+        <span>Tutup</span>
+      </button>
+    </div>
+
+    <nav class="menu-sheet__links" aria-label="Navigasi seluler">
+      <a href="#beranda">
+        <span>Beranda</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </a>
+      <a href="#alur">
+        <span>Alur Pendaftaran</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </a>
+      <a href="#daftar">
+        <span>Formulir Daftar</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </a>
+      <a href="#disclaimer">
+        <span>Disclaimer</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </a>
+    </nav>
+
+    <div class="menu-sheet__foot">
+      <a href="#daftar" class="btn btn-primary btn-full" id="mobileMenuCta">
+        <span>Daftar Sekarang</span>
+        <span class="btn-disc" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <main id="konten-utama">
+    <!-- =================================================================
+         1. SKY PANEL HERO (SIGNATURE 1)
+         ================================================================= -->
+    <section id="beranda" class="sky-section">
+      <div class="sky-panel on-sky" id="skyPanel">
+        <!-- Decorative curved sky backdrop separated from showpiece so cards never clip -->
+        <div class="sky-backdrop" id="skyBackdrop" aria-hidden="true">
+          <div class="sky-scrim"></div>
+          <canvas class="sky-grid" id="skyGrid"></canvas>
+          <div class="sky-rays">
+            <span class="sky-ray sky-ray--l1"></span>
+            <span class="sky-ray sky-ray--l2"></span>
+            <span class="sky-ray sky-ray--r1"></span>
+            <span class="sky-ray sky-ray--r2"></span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <h1 class="t-display hero-title hero-reveal hero-reveal--2">
+            Bersama Meringankan Beban,<br />Mewujudkan Kesejahteraan Warga
+          </h1>
+
+          <p class="t-body-lg hero-intro hero-reveal hero-reveal--3">
+            Kami hadir dengan kepedulian nyata untuk membantu masyarakat yang membutuhkan. Simulasi Program Bantuan Sosial (Bansos) Gratis ini menampilkan alur pendaftaran yang transparan dan tanpa biaya.
+          </p>
+
+          <div class="hero-actions hero-reveal hero-reveal--4">
+            <a href="#daftar" class="btn btn-primary-sky" id="heroCta">
+              <span>Daftar Sekarang</span>
+              <span class="btn-disc" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+            <a href="#alur" class="btn btn-secondary btn-secondary--sky">Lihat Alur</a>
+          </div>
+        </div>
+
+        <!-- Showpiece 3-Stack Interface Cards (decorative preview, aria-hidden) -->
+        <div class="showpiece" aria-hidden="true">
+          <div class="showpiece__halo"></div>
+          <div class="showpiece__row" id="showpieceRow">
+
+            <!-- Left Stack: Input Data -->
+            <div class="show-stack show-stack--side show-stack--left" data-parallax="8">
+              <div class="show-rim">
+                <div class="show-face show-face--chip show-content">
+                  <div class="source-discs hide-narrow-card">
+                    <span class="source-disc">ID</span>
+                    <span class="source-disc">HP</span>
+                    <span class="source-disc">BK</span>
+                  </div>
+                  <span class="t-label" style="font-size: 13px; color: var(--on-surface);">Data formulir</span>
+                  <span class="tag tag--info">7 kolom</span>
+                </div>
+              </div>
+              <div class="show-rim">
+                <div class="show-face show-face--side show-content">
+                  <div class="show-face__head">
+                    <div>
+                      <p class="show-ui-title">Persiapan Berkas</p>
+                      <p class="show-ui-sub">Format isian yang diperlukan</p>
+                    </div>
+                  </div>
+                  <div class="show-list">
+                    <div class="show-list-row">
+                      <strong>NIK</strong>
+                      <span>16 digit angka</span>
+                    </div>
+                    <div class="show-list-row">
+                      <strong>Tanggal Lahir</strong>
+                      <span>HH / BB / TTTT</span>
+                    </div>
+                    <div class="show-list-row">
+                      <strong>No. HP &amp; Rekening</strong>
+                      <span>Validasi lokal</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Centre Stack: Alur Layanan (visible on all screens) -->
+            <div class="show-stack show-stack--center" data-parallax="4">
+              <div class="show-rim">
+                <div class="show-face show-face--center">
+                  <div class="show-face__head">
+                    <div class="show-face__brand">
+                      <span class="show-icon-tile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                          <circle cx="9" cy="7" r="4" />
+                          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                      </span>
+                      <div>
+                        <p class="show-ui-title">Layanan Bantuan Terpadu</p>
+                        <p class="show-ui-sub">Alur simulasi pendaftaran</p>
+                      </div>
+                    </div>
+                    <span class="tag tag--info hide-narrow-card">Simulasi</span>
+                  </div>
+
+                  <div class="show-steps">
+                    <div class="show-step">
+                      <span class="show-step__num">1</span>
+                      <div>
+                        <p class="show-step__title">Isi Data Diri Lengkap</p>
+                        <p class="show-step__desc">Siapkan KTP dan nomor rekening aktif Anda.</p>
+                      </div>
+                    </div>
+                    <div class="show-step">
+                      <span class="show-step__num">2</span>
+                      <div>
+                        <p class="show-step__title">Verifikasi Berkas</p>
+                        <p class="show-step__desc">Pemeriksaan format kolom berlangsung otomatis di browser.</p>
+                      </div>
+                    </div>
+                    <div class="show-step">
+                      <span class="show-step__num">3</span>
+                      <div>
+                        <p class="show-step__title">Konfirmasi 7 Hari Kerja</p>
+                        <p class="show-step__desc">Menampilkan notifikasi berhasil dalam mode simulasi.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="show-well">
+                    <div>
+                      <p class="show-well__text">Tanpa biaya</p>
+                      <p class="show-well__sub">Seluruh data yang diinput kami jaga kerahasianya.</p>
+                    </div>
+                    <span class="tag tag--success hide-narrow-card">Lokal</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Stack: Output Konfirmasi -->
+            <div class="show-stack show-stack--side show-stack--right" data-parallax="8">
+              <div class="show-rim">
+                <div class="show-face show-face--chip show-content">
+                  <span class="t-label" style="font-size: 13px; color: var(--on-surface);">Status respons</span>
+                  <span class="tag tag--success">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m5 12 5 5L20 7" />
+                    </svg>
+                    Siap diuji
+                  </span>
+                </div>
+              </div>
+              <div class="show-rim">
+                <div class="show-face show-face--side show-content">
+                  <div class="show-face__head">
+                    <div>
+                      <p class="show-ui-title">Notifikasi Konfirmasi</p>
+                      <p class="show-ui-sub">Tampil saat semua isian valid</p>
+                    </div>
+                    <span class="tag hide-narrow-card">Contoh</span>
+                  </div>
+                  <div class="show-reply-box">
+                    <p>Anda telah berhasil mendaftar, Anda akan kami hubungi dalam 7 hari kerja.</p>
+                    <div class="show-reply-meta">
+                      <span>Modal lokal</span>
+                      <span>&bull;</span>
+                      <span>Tidak disimpan</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         2. FLOW DIAGRAM & 3-STEP RAIL (SIGNATURE 2)
+         ================================================================= -->
+    <section id="alur" class="page-section flow-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="label-pill">
+            <span class="label-pill__disc" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="2.5" />
+                <circle cx="18" cy="18" r="2.5" />
+                <path d="M8.5 6H12a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3" />
+              </svg>
+            </span>
+            <span>Alur Pendaftaran</span>
+          </div>
+          <h2 class="t-headline">
+            Enam Kelompok Data Menuju <span class="hl-blue">Satu Verifikasi</span>
+          </h2>
+          <p class="t-body-lg">
+            Seluruh kolom formulir diperiksa sekaligus di perangkat Anda sebelum menampilkan konfirmasi simulasi pendaftaran.
+          </p>
+        </div>
+
+        <div class="flow-diagram" id="flowDiagram">
+          <canvas class="flow-canvas" id="flowCanvas" aria-hidden="true"></canvas>
+
+          <div class="flow-layout">
+            <!-- Left 3 source pills -->
+            <div class="flow-col flow-col--left">
+              <button type="button" class="flow-pill" data-idx="0" data-side="top">
+                <span class="flow-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <line x1="7" y1="10" x2="17" y2="10" />
+                    <line x1="7" y1="14" x2="13" y2="14" />
+                  </svg>
+                </span>
+                <span class="flow-pill__text">
+                  <span class="flow-pill__name">NIK 16 Digit</span>
+                  <span class="flow-pill__cap">Format angka kependudukan</span>
+                </span>
+                <span class="flow-port" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" class="flow-pill" data-idx="1" data-side="top">
+                <span class="flow-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M5 20a7 7 0 0 1 14 0" />
+                  </svg>
+                </span>
+                <span class="flow-pill__text">
+                  <span class="flow-pill__name">Nama Lengkap</span>
+                  <span class="flow-pill__cap">Sesuai identitas KTP</span>
+                </span>
+                <span class="flow-port" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" class="flow-pill" data-idx="2" data-side="top">
+                <span class="flow-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </span>
+                <span class="flow-pill__text">
+                  <span class="flow-pill__name">Tanggal Lahir</span>
+                  <span class="flow-pill__cap">Cek kalender otomatis</span>
+                </span>
+                <span class="flow-port" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- Centre Ring Node -->
+            <div class="flow-node-wrap">
+              <div class="flow-node-glow" aria-hidden="true"></div>
+              <div class="ring-node" id="flowNode">
+                <span class="ring-node__sweep" aria-hidden="true"></span>
+                <span class="brand-ring" aria-hidden="true"></span>
+                <span class="ring-node__label">Verifikasi<br />Lokal</span>
+              </div>
+            </div>
+
+            <!-- Right 3 source pills -->
+            <div class="flow-col flow-col--right">
+              <button type="button" class="flow-pill" data-idx="3" data-side="top">
+                <span class="flow-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="2" width="12" height="20" rx="2" />
+                    <line x1="12" y1="18" x2="12.01" y2="18" />
+                  </svg>
+                </span>
+                <span class="flow-pill__text">
+                  <span class="flow-pill__name">No. HP Aktif</span>
+                  <span class="flow-pill__cap">10 sampai 15 digit angka</span>
+                </span>
+                <span class="flow-port" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" class="flow-pill" data-idx="4" data-side="bottom">
+                <span class="flow-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z" />
+                  </svg>
+                </span>
+                <span class="flow-pill__text">
+                  <span class="flow-pill__name">Ibu Kandung</span>
+                  <span class="flow-pill__cap">Kelengkapan identitas</span>
+                </span>
+                <span class="flow-port" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" class="flow-pill" data-idx="5" data-side="bottom">
+                <span class="flow-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 18h18M12 3 3 8h18l-9-5Z" />
+                  </svg>
+                </span>
+                <span class="flow-pill__text">
+                  <span class="flow-pill__name">Bank &amp; Rekening</span>
+                  <span class="flow-pill__cap">Nama bank &amp; 6–20 digit</span>
+                </span>
+                <span class="flow-port" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Step Rail -->
+        <div class="steps-rail-wrap">
+          <div class="steps-grid">
+            <div class="step-item">
+              <span class="step-item__num">01</span>
+              <h3 class="t-title-sm">Isi data diri lengkap</h3>
+              <p class="t-body">Lengkapi kolom identitas, tanggal lahir, kontak, serta bank dan nomor rekening sesuai format.</p>
+              <span class="tag">Tahap input</span>
+            </div>
+            <div class="step-item">
+              <span class="step-item__num">02</span>
+              <h3 class="t-title-sm">Verifikasi berkas</h3>
+              <p class="t-body">Validasi otomatis memeriksa panjang angka dan kalender.</p>
+              <span class="tag">Validasi klien</span>
+            </div>
+            <div class="step-item">
+              <span class="step-item__num">03</span>
+              <h3 class="t-title-sm">Konfirmasi 7 hari kerja</h3>
+              <p class="t-body">Saat semua kolom lolos uji, dialog konfirmasi simulasi muncul dan formulir siap diatur ulang.</p>
+              <span class="tag">Output simulasi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. FORM SECTION (#daftar)
+         ================================================================= -->
+    <section id="daftar" class="page-section form-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="label-pill">
+            <span class="label-pill__disc" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                <path d="M14 2v6h6" />
+                <line x1="9" y1="13" x2="15" y2="13" />
+                <line x1="9" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <span>Pendaftaran Online</span>
+          </div>
+          <h2 class="t-headline">
+            Formulir Pendaftaran <span class="hl-blue">Bansos Gratis</span>
+          </h2>
+          <p class="t-body-lg">
+            Mohon lengkapi seluruh kolom di bawah ini untuk melanjutkan simulasi pendaftaran. Gunakan data contoh saat menguji formulir.
+          </p>
+        </div>
+
+        <div class="form-tray-wrap">
+          <div class="tray-card">
+            <div class="tray-card__face">
+              <div class="form-header">
+                <h3 class="t-title">Lengkapi Data Simulasi</h3>
+                <p>Seluruh kolom bertanda bintang wajib diisi agar validasi lokal dapat diselesaikan.</p>
+              </div>
+
+              <form id="bansosForm" novalidate>
+                <span class="form-group-label">Identitas Kependudukan</span>
+                <div class="field-stack">
+                  <!-- a. NIK -->
+                  <div class="field" id="field-nik">
+                    <label for="nik" class="field__label">
+                      NIK (Nomor Induk Kependudukan)<span class="field__req" aria-hidden="true">*</span>
+                    </label>
+                    <div class="field__control-wrap">
+                      <input
+                        type="text"
+                        id="nik"
+                        name="nik"
+                        inputmode="numeric"
+                        maxlength="16"
+                        required
+                        autocomplete="off"
+                        placeholder="Masukkan 16 digit NIK simulasi"
+                        aria-describedby="nikError nikCount"
+                        class="field__input field__input--has-icon tabular"
+                      />
+                      <svg class="field__ok-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 5 5L20 7" />
+                      </svg>
+                    </div>
+                    <div class="field__meta">
+                      <span id="nikError" class="field__error" role="alert">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" />
+                          <line x1="12" y1="8" x2="12" y2="12" />
+                          <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <span>NIK harus terdiri dari tepat 16 digit angka.</span>
+                      </span>
+                      <span id="nikCount" class="field__count">0/16 digit</span>
+                    </div>
+                  </div>
+
+                  <!-- b. Nama Lengkap -->
+                  <div class="field" id="field-namaLengkap">
+                    <label for="namaLengkap" class="field__label">
+                      Nama Lengkap<span class="field__req" aria-hidden="true">*</span>
+                    </label>
+                    <div class="field__control-wrap">
+                      <input
+                        type="text"
+                        id="namaLengkap"
+                        name="namaLengkap"
+                        required
+                        autocomplete="off"
+                        placeholder="Sesuai Kartu Tanda Penduduk (KTP)"
+                        aria-describedby="namaLengkapError"
+                        class="field__input field__input--has-icon"
+                      />
+                      <svg class="field__ok-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 5 5L20 7" />
+                      </svg>
+                    </div>
+                    <span id="namaLengkapError" class="field__error" role="alert">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      <span>Nama lengkap wajib diisi.</span>
+                    </span>
+                  </div>
+
+                  <!-- c. Tanggal Lahir -->
+                  <div class="field" id="field-dob">
+                    <span class="field__label" id="dobLabel">
+                      Tanggal Lahir<span class="field__req" aria-hidden="true">*</span>
+                    </span>
+                    <div class="dob-grid" role="group" aria-labelledby="dobLabel" aria-describedby="dobError">
+                      <div class="field__control-wrap">
+                        <label for="tglLahir" class="sr-only">Tanggal</label>
+                        <select id="tglLahir" name="tglLahir" required class="field__select tabular">
+                          <option value="">Tanggal</option>
+                        </select>
+                        <svg class="field__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </div>
+
+                      <div class="field__control-wrap">
+                        <label for="blnLahir" class="sr-only">Bulan</label>
+                        <select id="blnLahir" name="blnLahir" required class="field__select">
+                          <option value="">Bulan</option>
+                          <option value="01">Januari</option>
+                          <option value="02">Februari</option>
+                          <option value="03">Maret</option>
+                          <option value="04">April</option>
+                          <option value="05">Mei</option>
+                          <option value="06">Juni</option>
+                          <option value="07">Juli</option>
+                          <option value="08">Agustus</option>
+                          <option value="09">September</option>
+                          <option value="10">Oktober</option>
+                          <option value="11">November</option>
+                          <option value="12">Desember</option>
+                        </select>
+                        <svg class="field__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </div>
+
+                      <div class="field__control-wrap">
+                        <label for="thnLahir" class="sr-only">Tahun</label>
+                        <select id="thnLahir" name="thnLahir" required class="field__select tabular">
+                          <option value="">Tahun</option>
+                        </select>
+                        <svg class="field__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </div>
+                    </div>
+                    <span id="dobError" class="field__error" role="alert">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      <span id="dobErrorText">Pilih tanggal, bulan, dan tahun lahir secara lengkap.</span>
+                    </span>
+                  </div>
+
+                  <!-- e. Nama Ibu Kandung -->
+                  <div class="field" id="field-namaIbu">
+                    <label for="namaIbu" class="field__label">
+                      Nama Ibu Kandung<span class="field__req" aria-hidden="true">*</span>
+                    </label>
+                    <div class="field__control-wrap">
+                      <input
+                        type="text"
+                        id="namaIbu"
+                        name="namaIbu"
+                        required
+                        autocomplete="off"
+                        placeholder="Masukkan nama lengkap ibu kandung"
+                        aria-describedby="namaIbuError"
+                        class="field__input field__input--has-icon"
+                      />
+                      <svg class="field__ok-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 5 5L20 7" />
+                      </svg>
+                    </div>
+                    <span id="namaIbuError" class="field__error" role="alert">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      <span>Nama ibu kandung wajib diisi.</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="form-divider" role="separator"></div>
+                <span class="form-group-label">Kontak dan Rekening</span>
+
+                <div class="field-stack">
+                  <!-- d. No. HP -->
+                  <div class="field" id="field-noHp">
+                    <label for="noHp" class="field__label">
+                      No. HP / WhatsApp<span class="field__req" aria-hidden="true">*</span>
+                    </label>
+                    <div class="field__control-wrap">
+                      <input
+                        type="tel"
+                        id="noHp"
+                        name="noHp"
+                        inputmode="numeric"
+                        maxlength="15"
+                        required
+                        autocomplete="off"
+                        placeholder="Masukkan 10–15 digit nomor HP"
+                        aria-describedby="noHpError"
+                        class="field__input field__input--has-icon tabular"
+                      />
+                      <svg class="field__ok-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 5 5L20 7" />
+                      </svg>
+                    </div>
+                    <span id="noHpError" class="field__error" role="alert">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      <span>Masukkan nomor HP yang valid (10–15 digit angka).</span>
+                    </span>
+                  </div>
+
+                  <!-- f. Nama Bank -->
+                  <div class="field" id="field-namaBank">
+                    <label for="namaBank" class="field__label">
+                      Nama Bank<span class="field__req" aria-hidden="true">*</span>
+                    </label>
+                    <div class="field__control-wrap">
+                      <input
+                        type="text"
+                        id="namaBank"
+                        name="namaBank"
+                        required
+                        autocomplete="off"
+                        placeholder="Contoh: BRI, BNI, Mandiri, BCA"
+                        aria-describedby="namaBankError"
+                        class="field__input field__input--has-icon"
+                      />
+                      <svg class="field__ok-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 5 5L20 7" />
+                      </svg>
+                    </div>
+                    <span id="namaBankError" class="field__error" role="alert">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      <span>Nama bank wajib diisi.</span>
+                    </span>
+                  </div>
+
+                  <!-- g. Nomor Rekening -->
+                  <div class="field" id="field-noRekening">
+                    <label for="noRekening" class="field__label">
+                      Nomor Rekening<span class="field__req" aria-hidden="true">*</span>
+                    </label>
+                    <div class="field__control-wrap">
+                      <input
+                        type="text"
+                        id="noRekening"
+                        name="noRekening"
+                        inputmode="numeric"
+                        maxlength="20"
+                        required
+                        autocomplete="off"
+                        placeholder="Masukkan 6–20 digit angka rekening"
+                        aria-describedby="noRekeningError"
+                        class="field__input field__input--has-icon tabular"
+                      />
+                      <svg class="field__ok-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 5 5L20 7" />
+                      </svg>
+                    </div>
+                    <span id="noRekeningError" class="field__error" role="alert">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      <span>Nomor rekening wajib diisi dengan angka (6–20 digit).</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="form-notice">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <span><strong>Catatan:</strong> Data yang Anda isi pada formulir ini kami jaga kerahasiaannya dan hanya digunakan untuk keperluan edukasi</span>
+                </div>
+
+                <div class="form-submit">
+                  <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                    <span>Daftar</span>
+                    <span class="btn-disc" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+
+                <p class="sr-only" id="formLiveStatus" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. DISCLAIMER SECTION (#disclaimer)
+         ================================================================= -->
+    <section id="disclaimer" class="page-section disclaimer-section" aria-labelledby="disclaimerHeading">
+      <div class="container">
+        <div class="disclaimer-tray tray-card">
+          <div class="tray-card__face disclaimer-face">
+            <div class="disclaimer-lead">
+              <span class="disclaimer-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                  <path d="M12 9v4" />
+                  <path d="M12 17h.01" />
+                </svg>
+              </span>
+              <div>
+                <h2 id="disclaimerHeading" class="t-title-sm">Disclaimer</h2>
+                <p>UAS Teknologi Multimedia</p>
+              </div>
+            </div>
+
+            <div class="disclaimer-body">
+              <p>
+                Disclaimer: Situs ini adalah simulasi untuk tujuan tugas perkuliahan. Seluruh input bersifat lokal (tidak disimpan atau dikirim ke server) dan tidak dimaksudkan untuk penyalahgunaan maupun penipuan.
+              </p>
+              <div class="disclaimer-tags">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       5. FOOTER WITH MONUMENTAL SKY WORDMARK
+       =================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#beranda" class="footer-brand__link">
+            <span class="brand-ring" aria-hidden="true"></span>
+            <span class="footer-brand__name">Peduli Sesama</span>
+          </a>
+          <p class="footer-tagline">
+            Info Bansos Gratis
+          </p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h3>Halaman</h3>
+            <ul>
+              <li><a href="#beranda">Beranda</a></li>
+              <li><a href="#alur">Alur Pendaftaran</a></li>
+              <li><a href="#daftar">Formulir Daftar</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Informasi</h3>
+            <ul>
+              <li><a href="#disclaimer">Disclaimer</a></li>
+              <li><a href="#daftar">Coba Validasi</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2027 Peduli Sesama - Info Bansos</span>
+        <span>UAS Teknologi Multimedia</span>
+        <a href="#beranda" class="text-link text-link--up">
+          <span>Kembali ke Atas</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-word-wrap" aria-hidden="true">
+      <span class="footer-word">Peduli</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       CONFIRMATION MODAL
+       =================================================================== -->
+  <div
+    id="successModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-describedby="modalDesc"
+    class="modal-backdrop"
+    hidden
+  >
+    <div class="modal-tray">
+      <div class="modal-card">
+        <div class="modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <path d="m9 11 3 3L22 4" />
+          </svg>
+        </div>
+
+        <h3 id="modalTitle" class="t-title">Pendaftaran Berhasil</h3>
+
+        <p id="modalDesc" class="modal-card__msg">
+          Anda telah berhasil mendaftar, Anda akan kami hubungi dalam 7 hari kerja.
+        </p>
+
+        <p class="modal-card__sim">
+          Catatan simulasi: Konfirmasi ini bersifat lokal untuk keperluan tugas perkuliahan. Tidak ada data yang disimpan atau dikirim ke server.
+        </p>
+
+        <div class="modal-card__actions">
+          <button type="button" id="closeModalBtn" class="btn btn-primary btn-full">
+            <span>OK, Tutup</span>
+            <span class="btn-disc" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 12 5 5L20 7" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+      const lowCores = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
+      const isStaticGrid = reducedMotion || saveData || lowCores;
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      /* ---------------------------------------------------------------
+         1. FLOATING HEADER & ACTIVE NAV
+         --------------------------------------------------------------- */
+      const siteHeader = document.getElementById('siteHeader');
+      const desktopNavLinks = Array.from(document.querySelectorAll('.desktop-nav a'));
+
+      function updateHeaderScroll() {
+        if (!siteHeader) return;
+        siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+      }
+      updateHeaderScroll();
+      window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+
+      const sectionIds = ['beranda', 'alur', 'daftar', 'disclaimer'];
+      if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              desktopNavLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-40% 0px -48% 0px', threshold: 0 });
+
+        sectionIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) navObserver.observe(el);
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         2. MOBILE MENU SHEET (Focus trap, Escape, scroll lock)
+         --------------------------------------------------------------- */
+      const menuOpenBtn = document.getElementById('menuOpenBtn');
+      const menuCloseBtn = document.getElementById('menuCloseBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuScrim = document.getElementById('menuScrim');
+      const menuLinks = mobileMenu ? Array.from(mobileMenu.querySelectorAll('a')) : [];
+      let menuLastFocus = null;
+
+      function getMenuFocusable() {
+        if (!mobileMenu) return [];
+        return Array.from(mobileMenu.querySelectorAll('a[href], button:not([disabled])'));
+      }
+
+      function openMenu() {
+        if (!mobileMenu || !menuOpenBtn) return;
+        menuLastFocus = document.activeElement;
+        mobileMenu.hidden = false;
+        requestAnimationFrame(function () {
+          mobileMenu.classList.add('is-open');
+          menuScrim.classList.add('is-open');
+        });
+        menuOpenBtn.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('is-locked');
+        setTimeout(function () { menuCloseBtn.focus(); }, 20);
+      }
+
+      function closeMenu(returnFocus) {
+        if (!mobileMenu || mobileMenu.hidden) return;
+        mobileMenu.classList.remove('is-open');
+        menuScrim.classList.remove('is-open');
+        menuOpenBtn.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('is-locked');
+        setTimeout(function () {
+          mobileMenu.hidden = true;
+          if (returnFocus && menuLastFocus && typeof menuLastFocus.focus === 'function') {
+            menuLastFocus.focus();
+          }
+        }, reducedMotion ? 0 : 280);
+      }
+
+      if (menuOpenBtn) menuOpenBtn.addEventListener('click', openMenu);
+      if (menuCloseBtn) menuCloseBtn.addEventListener('click', function () { closeMenu(true); });
+      if (menuScrim) menuScrim.addEventListener('click', function () { closeMenu(true); });
+      menuLinks.forEach(function (link) {
+        link.addEventListener('click', function () { closeMenu(false); });
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 1024 && mobileMenu && !mobileMenu.hidden) {
+          closeMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (mobileMenu && !mobileMenu.hidden) {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            closeMenu(true);
+            return;
+          }
+          if (event.key === 'Tab') {
+            const items = getMenuFocusable();
+            if (!items.length) return;
+            const first = items[0];
+            const last = items[items.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      });
+
+      /* ---------------------------------------------------------------
+         3. SKY BACKDROP KINETIC GRID & POINTER PARALLAX
+         --------------------------------------------------------------- */
+      const skyPanel = document.getElementById('skyPanel');
+      const skyBackdrop = document.getElementById('skyBackdrop');
+      const skyGrid = document.getElementById('skyGrid');
+      const heroCta = document.getElementById('heroCta');
+      const parallaxStacks = Array.from(document.querySelectorAll('[data-parallax]'));
+
+      if (skyPanel && skyBackdrop && skyGrid && skyGrid.getContext) {
+        const ctx = skyGrid.getContext('2d');
+        let gW = 0;
+        let gH = 0;
+        let dpr = 1;
+        let cell = 80;
+        let cols = 0;
+        let rows = 0;
+        let ox = 0;
+        let pts = [];
+        let pointer = { x: -9999, y: -9999, active: false };
+        let magnet = false;
+        let ripple = null;
+        let rafId = 0;
+        let inView = true;
+        let docVisible = !document.hidden;
+
+        function buildGrid() {
+          const rect = skyBackdrop.getBoundingClientRect();
+          gW = Math.max(1, rect.width);
+          gH = Math.max(1, rect.height);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          skyGrid.width = Math.round(gW * dpr);
+          skyGrid.height = Math.round(gH * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          cell = gW >= 1100 ? 80 : (gW >= 720 ? 64 : 56);
+          const half = gW / 2;
+          ox = half - Math.floor(half / cell) * cell;
+          cols = Math.ceil((gW + cell) / cell) + 1;
+          rows = Math.ceil(gH / cell) + 1;
+
+          pts = [];
+          for (let r = 0; r < rows; r++) {
+            const row = [];
+            for (let c = 0; c < cols; c++) {
+              const bx = ox + (c - 1) * cell;
+              const by = r * cell;
+              row.push({ bx: bx, by: by, x: bx, y: by, vx: 0, vy: 0 });
+            }
+            pts.push(row);
+          }
+          drawGrid(false);
+          skyGrid.classList.add('is-ready');
+        }
+
+        function drawGrid(active) {
+          ctx.clearRect(0, 0, gW, gH);
+          const radius = magnet ? 220 : 190;
+          const pullMax = Math.min(20, cell * 0.35);
+
+          if (pointer.active && !isStaticGrid) {
+            const grad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, radius * 0.9);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 0.10)');
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, gW, gH);
+          }
+
+          let stillMoving = false;
+          const now = performance.now();
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const p = pts[r][c];
+              let tx = p.bx;
+              let ty = p.by;
+              if (pointer.active && !isStaticGrid) {
+                const dx = pointer.x - p.bx;
+                const dy = pointer.y - p.by;
+                const d = Math.hypot(dx, dy);
+                if (d < 400 && d > 0.01) {
+                  const s = (1 - d / 400);
+                  const push = s * s * pullMax;
+                  tx = p.bx + (dx / d) * push;
+                  ty = p.by + (dy / d) * push;
+                }
+              }
+              if (ripple && !isStaticGrid) {
+                const age = (now - ripple.t) / 900;
+                if (age >= 0 && age <= 1) {
+                  const ringR = age * 360;
+                  const dist = Math.hypot(p.bx - ripple.x, p.by - ripple.y);
+                  const delta = Math.abs(dist - ringR);
+                  if (delta < 52) {
+                    const wave = (1 - delta / 52) * (1 - age) * 10;
+                    const ang = Math.atan2(p.by - ripple.y, p.bx - ripple.x);
+                    tx += Math.cos(ang) * wave;
+                    ty += Math.sin(ang) * wave;
+                  }
+                  stillMoving = true;
+                } else if (age > 1) {
+                  ripple = null;
+                }
+              }
+              p.vx = (p.vx + (tx - p.x) * 0.05) * 0.72;
+              p.vy = (p.vy + (ty - p.y) * 0.05) * 0.72;
+              p.x += p.vx;
+              p.y += p.vy;
+              if (Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(tx - p.x) + Math.abs(ty - p.y) > 0.08) {
+                stillMoving = true;
+              }
+            }
+          }
+
+          function segStyle(ax, ay, bx, by) {
+            const mx = (ax + bx) * 0.5;
+            const my = (ay + by) * 0.5;
+            let str = 0;
+            if (pointer.active && !isStaticGrid) {
+              const d = Math.hypot(pointer.x - mx, pointer.y - my);
+              if (d < radius) {
+                const t = 1 - d / radius;
+                str = t * t * t;
+              }
+            }
+            if (str > 0.01) {
+              const cr = Math.round(255 - (255 - 176) * Math.sin(str * Math.PI));
+              const cg = Math.round(255 - (255 - 212) * Math.sin(str * Math.PI));
+              ctx.strokeStyle = 'rgba(' + cr + ',' + cg + ',255,' + (0.09 + 0.85 * str).toFixed(3) + ')';
+              ctx.lineWidth = 0.6 + 1.8 * str;
+            } else {
+              ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+              ctx.lineWidth = 0.5;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+          ctx.lineWidth = 0.5;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols - 1; c++) {
+              const a = pts[r][c];
+              const b = pts[r][c + 1];
+              if (!active || isStaticGrid) {
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+              } else {
+                ctx.beginPath();
+                segStyle(a.x, a.y, b.x, b.y);
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+          for (let r = 0; r < rows - 1; r++) {
+            for (let c = 0; c < cols; c++) {
+              const a = pts[r][c];
+              const b = pts[r + 1][c];
+              if (!active || isStaticGrid) {
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+              } else {
+                ctx.beginPath();
+                segStyle(a.x, a.y, b.x, b.y);
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+          if (!active || isStaticGrid) ctx.stroke();
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const p = pts[r][c];
+              let rad = 0.9;
+              let op = 0.05;
+              if (pointer.active && !isStaticGrid) {
+                const d = Math.hypot(pointer.x - p.x, pointer.y - p.y);
+                if (d < radius) {
+                  const t = 1 - d / radius;
+                  const s = t * t * t;
+                  rad = 0.9 + 1.6 * s;
+                  op = 0.05 + 0.72 * s;
+                }
+              }
+              ctx.fillStyle = 'rgba(255,255,255,' + op.toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          return stillMoving || pointer.active;
+        }
+
+        function tick() {
+          rafId = 0;
+          if (!inView || !docVisible || isStaticGrid) return;
+          const keep = drawGrid(true);
+          if (keep) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        function wake() {
+          if (isStaticGrid || rafId || !inView || !docVisible) return;
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function updateParallax(nx, ny) {
+          if (!isFinePointer || reducedMotion || window.innerWidth < 1024) return;
+          parallaxStacks.forEach(function (el) {
+            const amp = Number(el.getAttribute('data-parallax')) || 0;
+            const tx = (-nx * amp).toFixed(2);
+            const ty = (-ny * amp * 0.5).toFixed(2);
+            el.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0)';
+          });
+        }
+
+        if (!isStaticGrid) {
+          skyPanel.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            const rect = skyBackdrop.getBoundingClientRect();
+            pointer.x = e.clientX - rect.left;
+            pointer.y = e.clientY - rect.top;
+            pointer.active = true;
+            magnet = false;
+            wake();
+            const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            updateParallax(nx, ny);
+          });
+
+          skyPanel.addEventListener('pointerleave', function () {
+            pointer.active = false;
+            magnet = false;
+            wake();
+            updateParallax(0, 0);
+          });
+
+          skyPanel.addEventListener('pointerdown', function (e) {
+            if (e.pointerType !== 'mouse') {
+              const rect = skyBackdrop.getBoundingClientRect();
+              ripple = { x: e.clientX - rect.left, y: e.clientY - rect.top, t: performance.now() };
+              wake();
+            }
+          });
+
+          if (heroCta) {
+            function pullToCta() {
+              const pr = skyBackdrop.getBoundingClientRect();
+              const br = heroCta.getBoundingClientRect();
+              pointer.x = br.left + br.width / 2 - pr.left;
+              pointer.y = br.top + br.height / 2 - pr.top;
+              pointer.active = true;
+              magnet = true;
+              wake();
+            }
+            heroCta.addEventListener('pointerenter', pullToCta);
+            heroCta.addEventListener('focus', pullToCta);
+            heroCta.addEventListener('pointerleave', function () { magnet = false; pointer.active = false; wake(); });
+            heroCta.addEventListener('blur', function () { magnet = false; pointer.active = false; wake(); });
+          }
+        }
+
+        buildGrid();
+        let gridResizeTimer = 0;
+        function scheduleGridResize() {
+          clearTimeout(gridResizeTimer);
+          gridResizeTimer = setTimeout(function () {
+            buildGrid();
+            if (window.innerWidth < 1024) {
+              parallaxStacks.forEach(function (el) { el.style.transform = ''; });
+            }
+          }, 120);
+        }
+        window.addEventListener('resize', scheduleGridResize);
+        window.addEventListener('orientationchange', function () {
+          setTimeout(scheduleGridResize, 180);
+        });
+        if ('ResizeObserver' in window) {
+          const skyRO = new ResizeObserver(scheduleGridResize);
+          skyRO.observe(skyBackdrop);
+        }
+
+        if ('IntersectionObserver' in window) {
+          const skyObs = new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            if (inView && pointer.active) wake();
+          });
+          skyObs.observe(skyPanel);
+        }
+        document.addEventListener('visibilitychange', function () {
+          docVisible = !document.hidden;
+          if (docVisible && inView && pointer.active) wake();
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         4. FLOW DIAGRAM CANVAS (SIGNATURE 2)
+         --------------------------------------------------------------- */
+      const flowDiagram = document.getElementById('flowDiagram');
+      const flowCanvas = document.getElementById('flowCanvas');
+      const flowNode = document.getElementById('flowNode');
+      const flowPills = Array.from(document.querySelectorAll('.flow-pill'));
+
+      if (flowDiagram && flowCanvas && flowNode && flowCanvas.getContext) {
+        const fCtx = flowCanvas.getContext('2d');
+        let fW = 0;
+        let fH = 0;
+        let curves = [];
+        let hotIdx = -1;
+        let flowInView = false;
+        let flowVisible = !document.hidden;
+        let flowRaf = 0;
+        let lastTime = 0;
+        let nextPulseAt = 4.2;
+
+        const cometState = flowPills.map(function (_, i) {
+          return {
+            t: reducedMotion ? 0.5 : (i * 0.17) % 1,
+            wait: 0,
+            dur: 2.5 + ((i * 0.27) % 0.8),
+            active: true
+          };
+        });
+
+        function bezierPt(c, t) {
+          const u = 1 - t;
+          const x = u * u * u * c.x0 + 3 * u * u * t * c.cx1 + 3 * u * t * t * c.cx2 + t * t * t * c.x1;
+          const y = u * u * u * c.y0 + 3 * u * u * t * c.cy1 + 3 * u * t * t * c.cy2 + t * t * t * c.y1;
+          return { x: x, y: y };
+        }
+
+        function measureFlow() {
+          const dr = flowDiagram.getBoundingClientRect();
+          fW = Math.max(1, dr.width);
+          fH = Math.max(1, dr.height);
+          const fDpr = Math.min(window.devicePixelRatio || 1, 2);
+          flowCanvas.width = Math.round(fW * fDpr);
+          flowCanvas.height = Math.round(fH * fDpr);
+          fCtx.setTransform(fDpr, 0, 0, fDpr, 0, 0);
+
+          const nr = flowNode.getBoundingClientRect();
+          const ncx = nr.left + nr.width / 2 - dr.left;
+          const ncy = nr.top + nr.height / 2 - dr.top;
+          const nRad = nr.width / 2;
+          const isDesktop = window.innerWidth >= 1024;
+
+          curves = flowPills.map(function (pill, idx) {
+            const port = pill.querySelector('.flow-port');
+            const pr = port.getBoundingClientRect();
+            const x0 = pr.left + pr.width / 2 - dr.left;
+            const y0 = pr.top + pr.height / 2 - dr.top;
+
+            if (isDesktop) {
+              const isLeft = idx < 3;
+              const x1 = ncx + (isLeft ? -nRad : nRad);
+              const y1 = ncy + ((idx % 3) - 1) * 14;
+              const dx = Math.abs(x1 - x0) * 0.52;
+              return {
+                x0: x0, y0: y0,
+                cx1: x0 + (isLeft ? dx : -dx), cy1: y0,
+                cx2: x1 + (isLeft ? -dx : dx), cy2: y1,
+                x1: x1, y1: y1
+              };
+            }
+            const isTop = y0 < ncy;
+            const x1 = ncx + (x0 < ncx ? -16 : 16);
+            const y1 = ncy + (isTop ? -nRad : nRad);
+            const dy = Math.abs(y1 - y0) * 0.52;
+            return {
+              x0: x0, y0: y0,
+              cx1: x0, cy1: y0 + (isTop ? dy : -dy),
+              cx2: x1, cy2: y1 + (isTop ? -dy : dy),
+              x1: x1, y1: y1
+            };
+          });
+
+          renderFlowFrame();
+        }
+
+        function renderFlowFrame() {
+          fCtx.clearRect(0, 0, fW, fH);
+          const tailLen = window.innerWidth >= 1024 ? 64 : 40;
+
+          curves.forEach(function (c, i) {
+            const isHot = hotIdx === i;
+            const dimOther = hotIdx !== -1 && !isHot;
+
+            fCtx.save();
+            fCtx.beginPath();
+            fCtx.moveTo(c.x0, c.y0);
+            fCtx.bezierCurveTo(c.cx1, c.cy1, c.cx2, c.cy2, c.x1, c.y1);
+            if (isHot) {
+              fCtx.strokeStyle = 'rgba(18, 87, 227, 0.34)';
+              fCtx.lineWidth = 2.5;
+            } else {
+              fCtx.strokeStyle = dimOther ? 'rgba(11, 18, 32, 0.07)' : 'rgba(11, 18, 32, 0.16)';
+              fCtx.lineWidth = 1;
+            }
+            fCtx.stroke();
+            fCtx.restore();
+
+            const st = cometState[i];
+            if (st.wait <= 0) {
+              const tHead = reducedMotion ? 0.5 : st.t;
+              const steps = 12;
+              const tSpan = Math.min(tHead, tailLen / 260);
+              fCtx.save();
+              fCtx.globalAlpha = dimOther ? 0.35 : 1;
+              for (let s = 0; s < steps; s++) {
+                const ta = tHead - (tSpan * (s + 1)) / steps;
+                const tb = tHead - (tSpan * s) / steps;
+                if (tb <= 0) continue;
+                const pa = bezierPt(c, Math.max(0, ta));
+                const pb = bezierPt(c, tb);
+                fCtx.beginPath();
+                fCtx.moveTo(pa.x, pa.y);
+                fCtx.lineTo(pb.x, pb.y);
+                fCtx.strokeStyle = 'rgba(18, 87, 227,' + ((1 - s / steps) * 0.72).toFixed(3) + ')';
+                fCtx.lineWidth = 2;
+                fCtx.lineCap = 'round';
+                fCtx.stroke();
+              }
+              const head = bezierPt(c, tHead);
+              const g = fCtx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 9);
+              g.addColorStop(0, 'rgba(18, 87, 227, 0.38)');
+              g.addColorStop(1, 'rgba(18, 87, 227, 0)');
+              fCtx.fillStyle = g;
+              fCtx.beginPath();
+              fCtx.arc(head.x, head.y, 9, 0, Math.PI * 2);
+              fCtx.fill();
+
+              fCtx.fillStyle = '#1257E3';
+              fCtx.beginPath();
+              fCtx.arc(head.x, head.y, 3.6, 0, Math.PI * 2);
+              fCtx.fill();
+              fCtx.restore();
+            }
+          });
+        }
+
+        function triggerPortFlash(idx) {
+          const port = flowPills[idx] && flowPills[idx].querySelector('.flow-port');
+          if (!port) return;
+          port.classList.add('is-flash');
+          setTimeout(function () { port.classList.remove('is-flash'); }, 320);
+        }
+
+        function flowLoop(ts) {
+          flowRaf = 0;
+          if (!flowInView || !flowVisible || reducedMotion) return;
+          const dt = lastTime ? Math.min((ts - lastTime) / 1000, 0.05) : 0.016;
+          lastTime = ts;
+
+          nextPulseAt -= dt;
+          if (nextPulseAt <= 0) {
+            nextPulseAt = 4.2;
+            flowNode.classList.add('is-pulse');
+            setTimeout(function () { flowNode.classList.remove('is-pulse'); }, 520);
+          }
+
+          cometState.forEach(function (st, i) {
+            if (st.wait > 0) {
+              st.wait -= dt;
+              if (st.wait <= 0) {
+                st.t = 0;
+                triggerPortFlash(i);
+              }
+            } else {
+              const speedMul = hotIdx === i ? 2.2 : (hotIdx !== -1 ? 0.45 : 1);
+              st.t += (dt * speedMul) / st.dur;
+              if (st.t >= 1) {
+                st.t = 0;
+                st.wait = 0.25 + Math.random() * 0.9;
+              }
+            }
+          });
+
+          renderFlowFrame();
+          flowRaf = requestAnimationFrame(flowLoop);
+        }
+
+        function startFlow() {
+          if (reducedMotion || flowRaf || !flowInView || !flowVisible) return;
+          lastTime = 0;
+          flowRaf = requestAnimationFrame(flowLoop);
+        }
+
+        flowPills.forEach(function (pill, idx) {
+          pill.addEventListener('pointerenter', function (e) {
+            if (e.pointerType === 'mouse') {
+              hotIdx = idx;
+              renderFlowFrame();
+            }
+          });
+          pill.addEventListener('pointerleave', function () {
+            hotIdx = -1;
+            renderFlowFrame();
+          });
+          pill.addEventListener('focus', function () {
+            hotIdx = idx;
+            renderFlowFrame();
+          });
+          pill.addEventListener('blur', function () {
+            hotIdx = -1;
+            renderFlowFrame();
+          });
+          pill.addEventListener('click', function () {
+            hotIdx = hotIdx === idx ? -1 : idx;
+            flowPills.forEach(function (p, i) {
+              p.classList.toggle('is-hot', i === hotIdx);
+            });
+            renderFlowFrame();
+          });
+        });
+
+        measureFlow();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(measureFlow);
+        }
+        let flowResizeTimer = 0;
+        function scheduleFlowMeasure() {
+          clearTimeout(flowResizeTimer);
+          flowResizeTimer = setTimeout(measureFlow, 100);
+        }
+        window.addEventListener('resize', scheduleFlowMeasure);
+        window.addEventListener('orientationchange', function () {
+          setTimeout(scheduleFlowMeasure, 180);
+        });
+        if ('ResizeObserver' in window) {
+          const flowRO = new ResizeObserver(scheduleFlowMeasure);
+          flowRO.observe(flowDiagram);
+        }
+
+        if ('IntersectionObserver' in window) {
+          const fObs = new IntersectionObserver(function (entries) {
+            flowInView = entries[0].isIntersecting;
+            if (flowInView) {
+              measureFlow();
+              startFlow();
+            }
+          }, { threshold: 0.05 });
+          fObs.observe(flowDiagram);
+        } else {
+          flowInView = true;
+          startFlow();
+        }
+        document.addEventListener('visibilitychange', function () {
+          flowVisible = !document.hidden;
+          if (flowVisible && flowInView) startFlow();
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         5. FORM VALIDATION & ACCESSIBLE MODAL (PURELY LOCAL SIMULATION)
+         --------------------------------------------------------------- */
+      const form = document.getElementById('bansosForm');
+      const nikInput = document.getElementById('nik');
+      const nikCount = document.getElementById('nikCount');
+      const namaLengkapInput = document.getElementById('namaLengkap');
+      const tglLahirSelect = document.getElementById('tglLahir');
+      const blnLahirSelect = document.getElementById('blnLahir');
+      const thnLahirSelect = document.getElementById('thnLahir');
+      const dobErrorText = document.getElementById('dobErrorText');
+      const noHpInput = document.getElementById('noHp');
+      const namaIbuInput = document.getElementById('namaIbu');
+      const namaBankInput = document.getElementById('namaBank');
+      const noRekeningInput = document.getElementById('noRekening');
+      const formLiveStatus = document.getElementById('formLiveStatus');
+      const submitBtn = document.getElementById('submitBtn');
+
+      const successModal = document.getElementById('successModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      let modalLastFocus = null;
+
+      for (let d = 1; d <= 31; d++) {
+        const opt = document.createElement('option');
+        opt.value = String(d).padStart(2, '0');
+        opt.textContent = d;
+        tglLahirSelect.appendChild(opt);
+      }
+
+      for (let y = 2008; y >= 1940; y--) {
+        const opt = document.createElement('option');
+        opt.value = String(y);
+        opt.textContent = y;
+        thnLahirSelect.appendChild(opt);
+      }
+
+      function setFieldState(fieldId, inputEl, state) {
+        const wrap = document.getElementById(fieldId);
+        if (!wrap) return;
+        wrap.classList.remove('is-error', 'is-valid');
+        if (state === 'error') {
+          wrap.classList.add('is-error');
+          if (inputEl) inputEl.setAttribute('aria-invalid', 'true');
+        } else if (state === 'valid') {
+          wrap.classList.add('is-valid');
+          if (inputEl) inputEl.setAttribute('aria-invalid', 'false');
+        } else if (inputEl) {
+          inputEl.removeAttribute('aria-invalid');
+        }
+      }
+
+      function isRealDate(dayStr, monthStr, yearStr) {
+        const d = Number(dayStr);
+        const m = Number(monthStr);
+        const y = Number(yearStr);
+        if (!d || !m || !y) return false;
+        const dt = new Date(y, m - 1, d);
+        return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+      }
+
+      function enforceDigitsOnly(input, maxLen, onUpdate) {
+        input.addEventListener('input', function () {
+          const cleaned = this.value.replace(/\D/g, '').slice(0, maxLen);
+          if (this.value !== cleaned) this.value = cleaned;
+          if (onUpdate) onUpdate(cleaned);
+        });
+      }
+
+      enforceDigitsOnly(nikInput, 16, function (val) {
+        nikCount.textContent = val.length + '/16 digit';
+        if (val.length === 16) setFieldState('field-nik', nikInput, 'valid');
+        else setFieldState('field-nik', nikInput, '');
+      });
+
+      enforceDigitsOnly(noHpInput, 15, function (val) {
+        if (val.length >= 10 && val.length <= 15) setFieldState('field-noHp', noHpInput, 'valid');
+        else setFieldState('field-noHp', noHpInput, '');
+      });
+
+      enforceDigitsOnly(noRekeningInput, 20, function (val) {
+        if (val.length >= 6 && val.length <= 20) setFieldState('field-noRekening', noRekeningInput, 'valid');
+        else setFieldState('field-noRekening', noRekeningInput, '');
+      });
+
+      [
+        { el: namaLengkapInput, id: 'field-namaLengkap' },
+        { el: namaIbuInput, id: 'field-namaIbu' },
+        { el: namaBankInput, id: 'field-namaBank' }
+      ].forEach(function (item) {
+        item.el.addEventListener('input', function () {
+          if (this.value.trim().length > 0) setFieldState(item.id, item.el, 'valid');
+          else setFieldState(item.id, item.el, '');
+        });
+      });
+
+      [tglLahirSelect, blnLahirSelect, thnLahirSelect].forEach(function (sel) {
+        sel.addEventListener('change', function () {
+          tglLahirSelect.classList.remove('is-error');
+          blnLahirSelect.classList.remove('is-error');
+          thnLahirSelect.classList.remove('is-error');
+          if (tglLahirSelect.value && blnLahirSelect.value && thnLahirSelect.value) {
+            if (isRealDate(tglLahirSelect.value, blnLahirSelect.value, thnLahirSelect.value)) {
+              setFieldState('field-dob', null, 'valid');
+            } else {
+              dobErrorText.textContent = 'Tanggal tidak sesuai dengan bulan yang dipilih.';
+              setFieldState('field-dob', null, 'error');
+              tglLahirSelect.classList.add('is-error');
+            }
+          } else {
+            setFieldState('field-dob', null, '');
+          }
+        });
+      });
+
+      function clearAllStates() {
+        ['field-nik', 'field-namaLengkap', 'field-dob', 'field-noHp', 'field-namaIbu', 'field-namaBank', 'field-noRekening'].forEach(function (fid) {
+          setFieldState(fid, null, '');
+        });
+        [nikInput, namaLengkapInput, tglLahirSelect, blnLahirSelect, thnLahirSelect, noHpInput, namaIbuInput, namaBankInput, noRekeningInput].forEach(function (el) {
+          el.removeAttribute('aria-invalid');
+          el.classList.remove('is-error');
+        });
+      }
+
+      function openModal() {
+        modalLastFocus = document.activeElement;
+        successModal.hidden = false;
+        document.body.classList.add('is-locked');
+        requestAnimationFrame(function () {
+          successModal.classList.add('is-open');
+        });
+        formLiveStatus.textContent = 'Pendaftaran simulasi berhasil.';
+        setTimeout(function () { closeModalBtn.focus(); }, 30);
+      }
+
+      function closeModalAndReset() {
+        if (successModal.hidden) return;
+        successModal.classList.remove('is-open');
+        document.body.classList.remove('is-locked');
+        setTimeout(function () {
+          successModal.hidden = true;
+          form.reset();
+          nikCount.textContent = '0/16 digit';
+          clearAllStates();
+          formLiveStatus.textContent = 'Formulir telah diatur ulang.';
+          if (modalLastFocus && typeof modalLastFocus.focus === 'function') {
+            modalLastFocus.focus();
+          } else {
+            submitBtn.focus();
+          }
+        }, reducedMotion ? 0 : 240);
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        clearAllStates();
+
+        let isValid = true;
+        let firstInvalid = null;
+
+        if (!/^\d{16}$/.test(nikInput.value.trim())) {
+          setFieldState('field-nik', nikInput, 'error');
+          isValid = false;
+          firstInvalid = firstInvalid || nikInput;
+        } else {
+          setFieldState('field-nik', nikInput, 'valid');
+        }
+
+        if (!namaLengkapInput.value.trim()) {
+          setFieldState('field-namaLengkap', namaLengkapInput, 'error');
+          isValid = false;
+          firstInvalid = firstInvalid || namaLengkapInput;
+        } else {
+          setFieldState('field-namaLengkap', namaLengkapInput, 'valid');
+        }
+
+        if (!tglLahirSelect.value || !blnLahirSelect.value || !thnLahirSelect.value) {
+          dobErrorText.textContent = 'Pilih tanggal, bulan, dan tahun lahir secara lengkap.';
+          setFieldState('field-dob', null, 'error');
+          if (!tglLahirSelect.value) tglLahirSelect.classList.add('is-error');
+          if (!blnLahirSelect.value) blnLahirSelect.classList.add('is-error');
+          if (!thnLahirSelect.value) thnLahirSelect.classList.add('is-error');
+          isValid = false;
+          firstInvalid = firstInvalid || (!tglLahirSelect.value ? tglLahirSelect : (!blnLahirSelect.value ? blnLahirSelect : thnLahirSelect));
+        } else if (!isRealDate(tglLahirSelect.value, blnLahirSelect.value, thnLahirSelect.value)) {
+          dobErrorText.textContent = 'Tanggal tidak sesuai dengan bulan yang dipilih.';
+          setFieldState('field-dob', null, 'error');
+          tglLahirSelect.classList.add('is-error');
+          isValid = false;
+          firstInvalid = firstInvalid || tglLahirSelect;
+        } else {
+          setFieldState('field-dob', null, 'valid');
+        }
+
+        if (!namaIbuInput.value.trim()) {
+          setFieldState('field-namaIbu', namaIbuInput, 'error');
+          isValid = false;
+          firstInvalid = firstInvalid || namaIbuInput;
+        } else {
+          setFieldState('field-namaIbu', namaIbuInput, 'valid');
+        }
+
+        if (!/^\d{10,15}$/.test(noHpInput.value.trim())) {
+          setFieldState('field-noHp', noHpInput, 'error');
+          isValid = false;
+          firstInvalid = firstInvalid || noHpInput;
+        } else {
+          setFieldState('field-noHp', noHpInput, 'valid');
+        }
+
+        if (!namaBankInput.value.trim()) {
+          setFieldState('field-namaBank', namaBankInput, 'error');
+          isValid = false;
+          firstInvalid = firstInvalid || namaBankInput;
+        } else {
+          setFieldState('field-namaBank', namaBankInput, 'valid');
+        }
+
+        if (!/^\d{6,20}$/.test(noRekeningInput.value.trim())) {
+          setFieldState('field-noRekening', noRekeningInput, 'error');
+          isValid = false;
+          firstInvalid = firstInvalid || noRekeningInput;
+        } else {
+          setFieldState('field-noRekening', noRekeningInput, 'valid');
+        }
+
+        if (!isValid) {
+          formLiveStatus.textContent = 'Beberapa kolom belum valid. Silakan periksa pesan kesalahan.';
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        // Simulasi lokal: tidak menyimpan atau mengirim data ke server mana pun
+        openModal();
+      });
+
+      closeModalBtn.addEventListener('click', closeModalAndReset);
+
+      successModal.addEventListener('click', function (event) {
+        if (event.target === successModal) {
+          closeModalAndReset();
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (!successModal.hidden) {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            closeModalAndReset();
+          } else if (event.key === 'Tab') {
+            event.preventDefault();
+            closeModalBtn.focus();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
