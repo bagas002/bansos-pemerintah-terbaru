@@ -1,0 +1,1 @@
+# Disclaimer: Situs ini adalah simulasi untuk tujuan tugas perkuliahan. Seluruh input bersifat lokal (tidak disimpan atau dikirim ke server) dan tidak dimaksudkan untuk penyalahgunaan maupun penipuan.
