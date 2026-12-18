@@ -2245,6 +2245,12 @@
     .field__input::placeholder {
       color: var(--on-surface-variant);
       opacity: 0.85;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 479px) {
+      .field__input::placeholder {
+        font-size: 14px;
+      }
     }
     .field__input:hover,
     .field__select:hover {
@@ -2355,6 +2361,8 @@
       font-size: 13px;
       line-height: 1.4;
       color: var(--error);
+    }
+    .field__meta .field__error {
       flex: 1 1 180px;
     }
     .field__error svg {
