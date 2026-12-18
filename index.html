@@ -1724,7 +1724,9 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 32%, var(--surface) 92%);
+      background:
+        linear-gradient(to bottom, transparent 78%, var(--surface) 100%),
+        radial-gradient(ellipse 85% 75% at 50% 45%, transparent 32%, var(--surface) 92%);
       z-index: 0;
     }
     .flow-section .container {
@@ -2135,6 +2137,7 @@
        ===================================================================== */
     .form-section {
       background: var(--surface);
+      padding-top: 0;
     }
 
     .tray-card {
