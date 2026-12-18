@@ -565,6 +565,7 @@
       line-height: 1.2;
       flex-shrink: 0;
       white-space: nowrap;
+      touch-action: manipulation;
       transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
     }
     @media (min-width: 420px) {
@@ -957,6 +958,9 @@
       .menu-sheet {
         padding: max(16px, var(--safe-top)) max(48px, var(--safe-right)) max(32px, var(--safe-bottom)) max(48px, var(--safe-left));
       }
+    }
+    .menu-sheet[hidden] {
+      display: none;
     }
     .menu-sheet.is-open {
       opacity: 1;
@@ -2698,6 +2702,9 @@
       pointer-events: none;
       transition: opacity var(--t-med) var(--ease);
     }
+    .modal-backdrop[hidden] {
+      display: none;
+    }
     .modal-backdrop.is-open {
       opacity: 1;
       pointer-events: auto;
@@ -3734,6 +3741,26 @@
       const menuScrim = document.getElementById('menuScrim');
       const menuLinks = mobileMenu ? Array.from(mobileMenu.querySelectorAll('a')) : [];
       let menuLastFocus = null;
+      let isMenuOpen = false;
+      let menuOpenRaf = 0;
+      let menuFocusTimer = 0;
+      let menuCloseTimer = 0;
+      let menuClosedAt = 0;
+
+      function clearMenuTimers() {
+        if (menuOpenRaf) {
+          cancelAnimationFrame(menuOpenRaf);
+          menuOpenRaf = 0;
+        }
+        if (menuFocusTimer) {
+          clearTimeout(menuFocusTimer);
+          menuFocusTimer = 0;
+        }
+        if (menuCloseTimer) {
+          clearTimeout(menuCloseTimer);
+          menuCloseTimer = 0;
+        }
+      }
 
       function getMenuFocusable() {
         if (!mobileMenu) return [];
@@ -3741,25 +3768,44 @@
       }
 
       function openMenu() {
-        if (!mobileMenu || !menuOpenBtn) return;
-        menuLastFocus = document.activeElement;
+        if (!mobileMenu || !menuOpenBtn || isMenuOpen) return;
+        // Cegah tap kedua saat tombol Tutup ditekan berulang menembus ke tombol Menu di bawahnya
+        if (Date.now() - menuClosedAt < 320) return;
+        clearMenuTimers();
+        isMenuOpen = true;
+        if (document.activeElement && !mobileMenu.contains(document.activeElement)) {
+          menuLastFocus = document.activeElement;
+        } else {
+          menuLastFocus = menuOpenBtn;
+        }
         mobileMenu.hidden = false;
-        requestAnimationFrame(function () {
+        void mobileMenu.offsetWidth;
+        menuOpenRaf = requestAnimationFrame(function () {
+          menuOpenRaf = 0;
+          if (!isMenuOpen) return;
           mobileMenu.classList.add('is-open');
-          menuScrim.classList.add('is-open');
+          if (menuScrim) menuScrim.classList.add('is-open');
         });
         menuOpenBtn.setAttribute('aria-expanded', 'true');
         document.body.classList.add('is-locked');
-        setTimeout(function () { menuCloseBtn.focus(); }, 20);
+        menuFocusTimer = setTimeout(function () {
+          menuFocusTimer = 0;
+          if (isMenuOpen && menuCloseBtn) menuCloseBtn.focus();
+        }, 20);
       }
 
       function closeMenu(returnFocus) {
-        if (!mobileMenu || mobileMenu.hidden) return;
+        if (!mobileMenu || !isMenuOpen) return;
+        clearMenuTimers();
+        isMenuOpen = false;
+        menuClosedAt = Date.now();
         mobileMenu.classList.remove('is-open');
-        menuScrim.classList.remove('is-open');
-        menuOpenBtn.setAttribute('aria-expanded', 'false');
+        if (menuScrim) menuScrim.classList.remove('is-open');
+        if (menuOpenBtn) menuOpenBtn.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('is-locked');
-        setTimeout(function () {
+        menuCloseTimer = setTimeout(function () {
+          menuCloseTimer = 0;
+          if (isMenuOpen) return;
           mobileMenu.hidden = true;
           if (returnFocus && menuLastFocus && typeof menuLastFocus.focus === 'function') {
             menuLastFocus.focus();
@@ -3805,13 +3851,13 @@
       });
 
       window.addEventListener('resize', function () {
-        if (window.innerWidth >= 1024 && mobileMenu && !mobileMenu.hidden) {
+        if (window.innerWidth >= 1024 && isMenuOpen) {
           closeMenu(false);
         }
       });
 
       document.addEventListener('keydown', function (event) {
-        if (mobileMenu && !mobileMenu.hidden) {
+        if (isMenuOpen) {
           if (event.key === 'Escape') {
             event.preventDefault();
             closeMenu(true);
@@ -4411,6 +4457,25 @@
       const successModal = document.getElementById('successModal');
       const closeModalBtn = document.getElementById('closeModalBtn');
       let modalLastFocus = null;
+      let isModalOpen = false;
+      let modalOpenRaf = 0;
+      let modalFocusTimer = 0;
+      let modalCloseTimer = 0;
+
+      function clearModalTimers() {
+        if (modalOpenRaf) {
+          cancelAnimationFrame(modalOpenRaf);
+          modalOpenRaf = 0;
+        }
+        if (modalFocusTimer) {
+          clearTimeout(modalFocusTimer);
+          modalFocusTimer = 0;
+        }
+        if (modalCloseTimer) {
+          clearTimeout(modalCloseTimer);
+          modalCloseTimer = 0;
+        }
+      }
 
       for (let d = 1; d <= 31; d++) {
         const opt = document.createElement('option');
@@ -4515,21 +4580,34 @@
       }
 
       function openModal() {
+        if (isModalOpen) return;
+        clearModalTimers();
+        isModalOpen = true;
         modalLastFocus = document.activeElement;
         successModal.hidden = false;
+        void successModal.offsetWidth;
         document.body.classList.add('is-locked');
-        requestAnimationFrame(function () {
+        modalOpenRaf = requestAnimationFrame(function () {
+          modalOpenRaf = 0;
+          if (!isModalOpen) return;
           successModal.classList.add('is-open');
         });
         formLiveStatus.textContent = 'Pendaftaran simulasi berhasil.';
-        setTimeout(function () { closeModalBtn.focus(); }, 30);
+        modalFocusTimer = setTimeout(function () {
+          modalFocusTimer = 0;
+          if (isModalOpen && closeModalBtn) closeModalBtn.focus();
+        }, 30);
       }
 
       function closeModalAndReset() {
-        if (successModal.hidden) return;
+        if (!isModalOpen) return;
+        clearModalTimers();
+        isModalOpen = false;
         successModal.classList.remove('is-open');
         document.body.classList.remove('is-locked');
-        setTimeout(function () {
+        modalCloseTimer = setTimeout(function () {
+          modalCloseTimer = 0;
+          if (isModalOpen) return;
           successModal.hidden = true;
           form.reset();
           nikCount.textContent = '0/16 digit';
@@ -4635,7 +4713,7 @@
       });
 
       document.addEventListener('keydown', function (event) {
-        if (!successModal.hidden) {
+        if (isModalOpen) {
           if (event.key === 'Escape') {
             event.preventDefault();
             closeModalAndReset();
