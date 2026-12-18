@@ -1019,6 +1019,16 @@
       overflow-x: hidden;
       overflow-x: clip;
       background: var(--surface);
+      padding-bottom: 44px;
+    }
+    @media (min-width: 600px) {
+      .sky-section { padding-bottom: 64px; }
+    }
+    @media (min-width: 768px) {
+      .sky-section { padding-bottom: 80px; }
+    }
+    @media (min-width: 1024px) {
+      .sky-section { padding-bottom: 96px; }
     }
 
     .sky-panel {
@@ -1719,6 +1729,7 @@
         linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
       background-size: 120px 120px;
       background-position: center top;
+      padding-top: 0;
     }
     @media (min-width: 768px) {
       .flow-section {
@@ -1731,7 +1742,7 @@
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(to bottom, transparent 78%, var(--surface) 100%),
+        linear-gradient(to bottom, var(--surface) 0%, transparent 10%, transparent 78%, var(--surface) 100%),
         radial-gradient(ellipse 85% 75% at 50% 45%, transparent 32%, var(--surface) 92%);
       z-index: 0;
     }
