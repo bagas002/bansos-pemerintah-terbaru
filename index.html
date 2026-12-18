@@ -1663,6 +1663,9 @@
       font-size: 12px;
       color: var(--on-surface-variant);
     }
+    .show-reply-meta:empty {
+      display: none;
+    }
 
     /* =====================================================================
        SECTION SHELLS & HEADING BLOCKS (MOBILE REGISTER)
@@ -3036,8 +3039,6 @@
                   </div>
                   <div class="show-reply-box">
                     <p>Anda telah berhasil mendaftar, Anda akan kami hubungi dalam 7 hari kerja.</p>
-                    <div class="show-reply-meta">
-                    </div>
                   </div>
                 </div>
               </div>
@@ -3255,7 +3256,7 @@
                         maxlength="16"
                         required
                         autocomplete="off"
-                        placeholder="Masukkan 16 digit NIK"
+                        placeholder="Masukkan 16 digit NIK simulasi"
                         aria-describedby="nikError nikCount"
                         class="field__input field__input--has-icon tabular"
                       />
